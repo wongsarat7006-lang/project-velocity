@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Project Velocity | Analytics &amp; Reports</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#35260c",
+                    "primary-fixed": "#d8e3fb",
+                    "on-tertiary-fixed-variant": "#564427",
+                    "surface-tint": "#545f73",
+                    "surface-variant": "#e4e2e3",
+                    "surface-container-highest": "#e4e2e3",
+                    "on-secondary-fixed-variant": "#004395",
+                    "surface": "#fbf8fa",
+                    "on-primary-fixed": "#111c2d",
+                    "outline-variant": "#c5c6cd",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#8590a6",
+                    "tertiary-fixed": "#fadfb8",
+                    "outline": "#75777d",
+                    "on-tertiary-fixed": "#271902",
+                    "on-surface-variant": "#45474c",
+                    "tertiary-fixed-dim": "#ddc39d",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "inverse-surface": "#303032",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#a38c6a",
+                    "primary-container": "#1e293b",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#eae7e9",
+                    "primary-fixed-dim": "#bcc7de",
+                    "primary": "#091426",
+                    "on-surface": "#1b1b1d",
+                    "surface-container": "#f0edef",
+                    "on-secondary": "#ffffff",
+                    "secondary": "#0058be",
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#dcd9db",
+                    "surface-container-low": "#f5f3f4",
+                    "on-background": "#1b1b1d",
+                    "surface-bright": "#fbf8fa",
+                    "on-secondary-fixed": "#001a42",
+                    "secondary-container": "#2170e4",
+                    "inverse-primary": "#bcc7de",
+                    "on-primary-fixed-variant": "#3c475a",
+                    "background": "#fbf8fa",
+                    "inverse-on-surface": "#f3f0f2",
+                    "tertiary": "#1e1200",
+                    "on-secondary-container": "#fefcff",
+                    "secondary-fixed": "#d8e2ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "xl": "32px",
+                    "unit": "4px",
+                    "column-width-min": "280px",
+                    "gutter": "16px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "margin-page": "24px",
+                    "lg": "24px",
+                    "column-width-max": "350px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-sm": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-sm": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-grid {
+            background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px), linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .tooltip {
+            visibility: hidden;
+            position: absolute;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .has-tooltip:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center w-full px-lg h-16 z-50 bg-surface dark:bg-surface-dim shadow-sm fixed top-0 left-0 right-0">
+<div class="flex items-center gap-xl">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed cursor-pointer">Project Velocity</span>
+<div class="hidden md:flex items-center gap-lg">
+<a class="nav-top-tab text-on-surface-variant dark:text-outline-variant font-medium hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="{{DATA:SCREEN:SCREEN_12}}">Board</a>
+<a class="nav-top-tab text-on-surface-variant dark:text-outline-variant font-medium hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="{{DATA:SCREEN:SCREEN_4}}">Timeline</a>
+<a class="nav-top-tab text-secondary dark:text-secondary-fixed border-b-2 border-secondary dark:border-secondary-fixed font-bold pb-1" href="{{DATA:SCREEN:SCREEN_2}}">Reports</a>
+<a class="nav-top-tab text-on-surface-variant dark:text-outline-variant font-medium hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="{{DATA:SCREEN:SCREEN_8}}">Files</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-secondary w-64 text-body-md" placeholder="Search tasks..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors">settings</button>
+<div class="h-8 w-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border border-outline-variant cursor-pointer hover:ring-2 hover:ring-secondary transition-all">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5nREFs7ESwM66Ue5vvcyqazCFO4FkQScxAc7BQ0EFeSRVCn0nPMl0qlu0WgNwBC--HxtizjcWX8HqSio77ChQ-FSZGVh0uMkcgt9InMrUpmXXq41fjp_WsN0nqTuHfiwWzt_-_hBYTPe5U7p6keGms3b-p62dlNrMBZonR4VgnImjYuC8H4foVm3ytWJ5M5ejrBtPlL6Vz3WcJkbSjo2zk8vOvY4HZjZFTSeaFQYA3YAxTDBXBK7a"/>
+</div>
+<button class="bg-secondary text-on-secondary px-md py-sm rounded-lg font-title-md hover:bg-secondary-container active:scale-95 transition-all">Create Task</button>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] flex flex-col py-lg z-40 border-r border-outline-variant dark:border-outline bg-surface-container-low dark:bg-tertiary-container w-column-width-min hidden md:flex">
+<div class="px-md mb-xl">
+<div class="flex items-center gap-sm mb-md">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center cursor-pointer hover:rotate-12 transition-transform">
+<span class="material-symbols-outlined text-on-primary">rocket_launch</span>
+</div>
+<div>
+<h2 class="font-title-md text-title-md text-primary">Project Velocity</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Enterprise Management</p>
+</div>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container py-md rounded-xl font-title-md flex items-center justify-center gap-sm hover:opacity-90 active:scale-95 transition-all shadow-sm">
+<span class="material-symbols-outlined">add</span>
+                New Sprint
+            </button>
+</div>
+<nav class="flex-1 space-y-unit" id="sidebar-nav">
+<a class="nav-sidebar-tab flex items-center gap-md text-on-surface-variant dark:text-outline-variant px-md py-sm hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors group" href="{{DATA:SCREEN:SCREEN_12}}">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">All Boards</span>
+</a>
+<a class="nav-sidebar-tab flex items-center gap-md text-on-surface-variant dark:text-outline-variant px-md py-sm hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors group" href="{{DATA:SCREEN:SCREEN_132}}">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md text-label-md">Team Calendar</span>
+</a>
+<a class="nav-sidebar-tab flex items-center gap-md bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary border-l-4 border-secondary dark:border-secondary-fixed px-md py-sm" href="{{DATA:SCREEN:SCREEN_2}}">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Project Analytics</span>
+</a>
+<a class="nav-sidebar-tab flex items-center gap-md text-on-surface-variant dark:text-outline-variant px-md py-sm hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors group" href="{{DATA:SCREEN:SCREEN_133}}">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-label-md text-label-md">Sprint Backlog</span>
+</a>
+<a class="nav-sidebar-tab flex items-center gap-md text-on-surface-variant dark:text-outline-variant px-md py-sm hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors group" href="{{DATA:SCREEN:SCREEN_129}}">
+<span class="material-symbols-outlined" data-icon="archive">archive</span>
+<span class="font-label-md text-label-md">Archived</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-column-width-min pt-24 px-lg pb-xl min-h-screen">
+<!-- Dashboard Header -->
+<header class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h1 class="font-display-sm text-display-sm text-primary mb-xs">Enterprise CRM Overhaul</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">equalizer</span>
+                    Analytics Dashboard • Updated 2 mins ago
+                </p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-surface border border-outline-variant text-on-surface px-md py-sm rounded-lg font-title-md flex items-center gap-sm hover:bg-surface-container-high hover:border-secondary transition-all">
+<span class="material-symbols-outlined">calendar_month</span>
+                    Last 14 Days
+                </button>
+<button class="bg-surface border border-outline-variant text-on-surface px-md py-sm rounded-lg font-title-md flex items-center gap-sm hover:bg-surface-container-high hover:border-secondary transition-all">
+<span class="material-symbols-outlined">download</span>
+                    Export PDF
+                </button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg auto-rows-min">
+<!-- Summary Stats -->
+<div class="md:col-span-3 bg-surface-container-lowest p-md rounded-xl shadow-sm border border-outline-variant flex flex-col justify-between hover:shadow-md hover:-translate-y-1 transition-all group">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-xs group-hover:text-secondary transition-colors">Total Progress</p>
+<p class="font-display-sm text-display-sm text-primary">68%</p>
+</div>
+<div class="mt-md">
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full transition-all duration-1000 group-hover:brightness-110" style="width: 68%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-sm">+12% from last sprint</p>
+</div>
+</div>
+<div class="md:col-span-3 bg-surface-container-lowest p-md rounded-xl shadow-sm border border-outline-variant flex flex-col justify-between hover:shadow-md hover:-translate-y-1 transition-all group">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-xs group-hover:text-error transition-colors">Open Issues</p>
+<p class="font-display-sm text-display-sm text-error">24</p>
+</div>
+<div class="flex items-center gap-xs mt-md">
+<span class="material-symbols-outlined text-error text-sm">trending_up</span>
+<p class="font-label-sm text-label-sm text-error">4 critical blockers</p>
+</div>
+</div>
+<div class="md:col-span-3 bg-surface-container-lowest p-md rounded-xl shadow-sm border border-outline-variant flex flex-col justify-between hover:shadow-md hover:-translate-y-1 transition-all group">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-xs group-hover:text-secondary transition-colors">Avg. Cycle Time</p>
+<p class="font-display-sm text-display-sm text-primary">3.2 Days</p>
+</div>
+<div class="flex items-center gap-xs mt-md">
+<span class="material-symbols-outlined text-secondary text-sm">trending_down</span>
+<p class="font-label-sm text-label-sm text-secondary">-0.5d optimization</p>
+</div>
+</div>
+<div class="md:col-span-3 bg-surface-container-lowest p-md rounded-xl shadow-sm border border-outline-variant flex flex-col justify-between hover:shadow-md hover:-translate-y-1 transition-all group">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-xs group-hover:text-primary transition-colors">Team Capacity</p>
+<p class="font-display-sm text-display-sm text-primary">92%</p>
+</div>
+<div class="mt-md">
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full transition-all duration-1000 group-hover:brightness-110" style="width: 92%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-sm">Optimal range</p>
+</div>
+</div>
+<!-- Burn-down Chart -->
+<div class="md:col-span-8 bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant h-[400px] flex flex-col relative">
+<div class="flex justify-between items-start mb-lg">
+<div>
+<h3 class="font-title-lg text-title-lg text-primary">Sprint Burn-down</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Ideal vs. Actual remaining story points</p>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 rounded-full bg-outline-variant"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Ideal</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Actual</span>
+</div>
+</div>
+</div>
+<div class="flex-1 chart-grid relative overflow-hidden rounded-lg group cursor-crosshair">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 800 300">
+<line stroke="#94a3b8" stroke-dasharray="8 4" stroke-width="2" x1="0" x2="800" y1="20" y2="280"></line>
+<path class="transition-all duration-500" d="M0,20 L100,40 L200,35 L300,90 L400,105 L500,160 L600,150 L700,210" fill="none" stroke="#2170e4" stroke-linecap="round" stroke-width="4"></path>
+<g class="has-tooltip">
+<circle class="cursor-pointer hover:stroke-white hover:stroke-2" cx="300" cy="90" fill="#2170e4" r="6"></circle>
+<foreignobject height="50" width="100" x="310" y="70">
+<div class="tooltip bg-primary text-on-primary text-[10px] p-2 rounded shadow-lg pointer-events-none">
+                                    Day 4: 90 pts<br/>Target: 80 pts
+                                </div>
+</foreignobject>
+</g>
+<g class="has-tooltip">
+<circle class="cursor-pointer hover:stroke-white hover:stroke-2" cx="700" cy="210" fill="#2170e4" r="6"></circle>
+<foreignobject height="50" width="100" x="710" y="190">
+<div class="tooltip bg-primary text-on-primary text-[10px] p-2 rounded shadow-lg pointer-events-none">
+                                    Day 10: 42 pts<br/>Ahead of Schedule
+                                </div>
+</foreignobject>
+</g>
+</svg>
+<div class="absolute left-0 top-0 h-full flex flex-col justify-between py-2 pl-2 text-[10px] text-outline font-bold">
+<span>120 pts</span>
+<span>80 pts</span>
+<span>40 pts</span>
+<span>0 pts</span>
+</div>
+<div class="absolute bottom-2 w-full flex justify-between px-10 text-[10px] text-outline font-bold">
+<span>Day 1</span>
+<span>Day 4</span>
+<span>Day 7</span>
+<span>Day 10</span>
+<span>Day 14</span>
+</div>
+</div>
+</div>
+<!-- Task Distribution Pie Chart -->
+<div class="md:col-span-4 bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant h-[400px] flex flex-col">
+<h3 class="font-title-lg text-title-lg text-primary mb-xs">Task Distribution</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg">By current status</p>
+<div class="flex-1 flex flex-col items-center justify-center relative">
+<div class="relative w-48 h-48 rounded-full overflow-hidden group cursor-pointer transition-transform hover:scale-105" style="background: conic-gradient(#2170e4 0% 45%, #091426 45% 75%, #ba1a1a 75% 85%, #f0edef 85% 100%)">
+<div class="absolute inset-4 bg-surface-container-lowest rounded-full flex flex-col items-center justify-center">
+<span class="font-headline-md text-headline-md text-primary">124</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">TOTAL</span>
+</div>
+<div class="tooltip absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="bg-primary/90 text-on-primary text-[10px] px-3 py-1 rounded-full backdrop-blur-sm">Click for Details</div>
+</div>
+</div>
+<div class="w-full mt-lg grid grid-cols-2 gap-sm">
+<div class="flex items-center gap-xs group cursor-pointer">
+<span class="w-2 h-2 rounded-full bg-secondary transition-transform group-hover:scale-150"></span>
+<span class="font-label-md text-label-md text-on-surface-variant group-hover:text-secondary">In Progress (45%)</span>
+</div>
+<div class="flex items-center gap-xs group cursor-pointer">
+<span class="w-2 h-2 rounded-full bg-primary transition-transform group-hover:scale-150"></span>
+<span class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary">Completed (30%)</span>
+</div>
+<div class="flex items-center gap-xs group cursor-pointer">
+<span class="w-2 h-2 rounded-full bg-error transition-transform group-hover:scale-150"></span>
+<span class="font-label-md text-label-md text-on-surface-variant group-hover:text-error">Blocked (10%)</span>
+</div>
+<div class="flex items-center gap-xs group cursor-pointer">
+<span class="w-2 h-2 rounded-full bg-surface-container-high transition-transform group-hover:scale-150"></span>
+<span class="font-label-md text-label-md text-on-surface-variant group-hover:text-outline">Todo (15%)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Team Velocity Bar Chart -->
+<div class="md:col-span-5 bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant h-[450px] flex flex-col">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-title-lg text-title-lg text-primary">Team Velocity</h3>
+<select class="bg-surface text-body-md border-outline-variant rounded-lg p-1 focus:ring-2 focus:ring-secondary transition-all outline-none">
+<option>Last 6 Sprints</option>
+<option>Last 12 Sprints</option>
+<option>Custom Range</option>
+</select>
+</div>
+<div class="flex-1 flex items-end justify-between gap-md px-md pb-lg">
+<div class="flex-1 flex flex-col items-center gap-sm h-full justify-end has-tooltip">
+<div class="w-full bg-surface-container-high h-[60%] rounded-t-sm relative group hover:bg-secondary-container hover:brightness-110 transition-all cursor-pointer">
+<div class="tooltip absolute -top-8 left-1/2 -translate-x-1/2 bg-primary text-on-primary text-[10px] px-2 py-1 rounded">42pts</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">S18</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-sm h-full justify-end has-tooltip">
+<div class="w-full bg-surface-container-high h-[75%] rounded-t-sm relative group hover:bg-secondary-container hover:brightness-110 transition-all cursor-pointer">
+<div class="tooltip absolute -top-8 left-1/2 -translate-x-1/2 bg-primary text-on-primary text-[10px] px-2 py-1 rounded">51pts</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">S19</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-sm h-full justify-end has-tooltip">
+<div class="w-full bg-surface-container-high h-[65%] rounded-t-sm relative group hover:bg-secondary-container hover:brightness-110 transition-all cursor-pointer">
+<div class="tooltip absolute -top-8 left-1/2 -translate-x-1/2 bg-primary text-on-primary text-[10px] px-2 py-1 rounded">45pts</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">S20</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-sm h-full justify-end has-tooltip">
+<div class="w-full bg-secondary h-[85%] rounded-t-sm relative group hover:opacity-80 transition-all cursor-pointer">
+<div class="tooltip absolute -top-8 left-1/2 -translate-x-1/2 bg-primary text-on-primary text-[10px] px-2 py-1 rounded">58pts</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">S21</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-sm h-full justify-end has-tooltip">
+<div class="w-full bg-surface-container-high h-[70%] rounded-t-sm relative group hover:bg-secondary-container hover:brightness-110 transition-all cursor-pointer">
+<div class="tooltip absolute -top-8 left-1/2 -translate-x-1/2 bg-primary text-on-primary text-[10px] px-2 py-1 rounded">48pts</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">S22</span>
+</div>
+</div>
+<div class="mt-md pt-md border-t border-outline-variant flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Average Velocity</span>
+<span class="font-title-md text-title-md text-primary">48.8 pts / sprint</span>
+</div>
+</div>
+<!-- High Priority Bottlenecks Table -->
+<div class="md:col-span-7 bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant h-[450px] flex flex-col overflow-hidden">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-title-lg text-title-lg text-primary">High Priority Bottlenecks</h3>
+<button class="text-secondary font-label-md text-label-md hover:underline transition-all">View All</button>
+</div>
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left">
+<thead class="sticky top-0 bg-surface-container-lowest border-b border-outline-variant">
+<tr>
+<th class="pb-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Task / Issue</th>
+<th class="pb-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Assigned</th>
+<th class="pb-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Wait Time</th>
+<th class="pb-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Priority</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container transition-all group cursor-pointer">
+<td class="py-md pr-md">
+<p class="font-body-md text-body-md text-primary font-bold group-hover:text-secondary transition-colors">API Gateway Migration</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Blocked by: DevOps Approval</p>
+</td>
+<td class="py-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed text-[10px] flex items-center justify-center font-bold">JD</div>
+<span class="font-body-md text-body-md">John Doe</span>
+</div>
+</td>
+<td class="py-md font-body-md text-body-md text-on-surface-variant group-hover:text-on-surface">4.2 Days</td>
+<td class="py-md">
+<span class="bg-error-container text-on-error-container px-sm py-xs rounded text-[10px] font-bold uppercase transition-transform group-hover:scale-105 inline-block">Critical</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-all group cursor-pointer">
+<td class="py-md pr-md">
+<p class="font-body-md text-body-md text-primary font-bold group-hover:text-secondary transition-colors">User Auth Module Refactor</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Blocked by: Security Audit</p>
+</td>
+<td class="py-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed text-[10px] flex items-center justify-center font-bold">SK</div>
+<span class="font-body-md text-body-md">Sarah King</span>
+</div>
+</td>
+<td class="py-md font-body-md text-body-md text-on-surface-variant group-hover:text-on-surface">3.8 Days</td>
+<td class="py-md">
+<span class="bg-error-container text-on-error-container px-sm py-xs rounded text-[10px] font-bold uppercase transition-transform group-hover:scale-105 inline-block">Critical</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-all group cursor-pointer">
+<td class="py-md pr-md">
+<p class="font-body-md text-body-md text-primary font-bold group-hover:text-secondary transition-colors">Data Visualization Components</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Wait for: UI Review</p>
+</td>
+<td class="py-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-primary-fixed text-[10px] flex items-center justify-center font-bold">AM</div>
+<span class="font-body-md text-body-md">Alex Miller</span>
+</div>
+</td>
+<td class="py-md font-body-md text-body-md text-on-surface-variant group-hover:text-on-surface">2.1 Days</td>
+<td class="py-md">
+<span class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded text-[10px] font-bold uppercase transition-transform group-hover:scale-105 inline-block">High</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-all group cursor-pointer">
+<td class="py-md pr-md">
+<p class="font-body-md text-body-md text-primary font-bold group-hover:text-secondary transition-colors">Billing Service Integration</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Blocked by: External API Down</p>
+</td>
+<td class="py-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-surface-dim text-[10px] flex items-center justify-center font-bold">TC</div>
+<span class="font-body-md text-body-md">Tom Chen</span>
+</div>
+</td>
+<td class="py-md font-body-md text-body-md text-on-surface-variant group-hover:text-on-surface">1.9 Days</td>
+<td class="py-md">
+<span class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded text-[10px] font-bold uppercase transition-transform group-hover:scale-105 inline-block">High</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-secondary');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-secondary');
+        });
+
+        // Initialize micro-interactions
+        document.querySelectorAll('.group').forEach(item => {
+            item.addEventListener('click', (e) => {
+                // Mock click response if it's not a direct link
+                if (item.tagName !== 'A' && !item.querySelector('a')) {
+                    console.log('Interacted with:', item.innerText.split('\n')[0]);
+                }
+            });
+        });
+    </script>
+</body></html>

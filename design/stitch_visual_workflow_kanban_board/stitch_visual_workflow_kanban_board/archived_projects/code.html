@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Project Archive | Project Velocity</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#271902",
+                    "on-secondary-fixed-variant": "#004395",
+                    "on-primary-fixed-variant": "#3c475a",
+                    "tertiary-fixed-dim": "#ddc39d",
+                    "on-tertiary-fixed-variant": "#564427",
+                    "surface-tint": "#545f73",
+                    "primary-fixed": "#d8e3fb",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f3f0f2",
+                    "surface-container-high": "#eae7e9",
+                    "primary-container": "#1e293b",
+                    "surface": "#fbf8fa",
+                    "tertiary-fixed": "#fadfb8",
+                    "surface-variant": "#e4e2e3",
+                    "primary": "#091426",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#dcd9db",
+                    "on-tertiary-container": "#a38c6a",
+                    "secondary-fixed": "#d8e2ff",
+                    "background": "#fbf8fa",
+                    "surface-container-low": "#f5f3f4",
+                    "surface-bright": "#fbf8fa",
+                    "secondary-container": "#2170e4",
+                    "secondary": "#0058be",
+                    "on-primary-container": "#8590a6",
+                    "inverse-primary": "#bcc7de",
+                    "surface-container": "#f0edef",
+                    "outline-variant": "#c5c6cd",
+                    "error-container": "#ffdad6",
+                    "outline": "#75777d",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "on-secondary-container": "#fefcff",
+                    "on-surface": "#1b1b1d",
+                    "inverse-surface": "#303032",
+                    "primary-fixed-dim": "#bcc7de",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#35260c",
+                    "on-secondary-fixed": "#001a42",
+                    "on-primary-fixed": "#111c2d",
+                    "on-surface-variant": "#45474c",
+                    "on-background": "#1b1b1d",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e4e2e3",
+                    "on-error": "#ffffff",
+                    "tertiary": "#1e1200"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xl": "32px",
+                    "unit": "4px",
+                    "margin-page": "24px",
+                    "column-width-max": "350px",
+                    "column-width-min": "280px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "title-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "display-sm": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-sm": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c5c6cd; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-secondary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-lg py-sm w-full bg-surface shadow-sm h-16">
+<div class="flex items-center gap-xl">
+<span class="font-headline-md text-headline-md font-bold text-primary">Project Velocity</span>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="font-title-md text-title-md text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors px-2 py-1" href="#">Board</a>
+<a class="font-title-md text-title-md text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors px-2 py-1" href="#">Timeline</a>
+<a class="font-title-md text-title-md text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors px-2 py-1" href="#">Reports</a>
+<a class="font-title-md text-title-md text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors px-2 py-1" href="#">Files</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden lg:flex items-center bg-surface-container-low px-md py-xs rounded-lg border border-outline-variant focus-within:border-secondary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-xs">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md placeholder:text-outline p-0 w-64" placeholder="Search archive..." type="text"/>
+</div>
+<button class="material-symbols-outlined p-sm text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all cursor-pointer">notifications</button>
+<button class="material-symbols-outlined p-sm text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all cursor-pointer">settings</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant cursor-pointer active:opacity-80">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a team lead in a modern corporate setting, wearing a dark blazer over a white shirt. The background is a soft-focus office with neutral tones and blue accents. High-quality corporate photography, natural lighting, sharp focus on facial features." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM7a9mMedeFNKsZDlKGJ2TXEndriTNhQzIiDqMGJqoQTEpu16RW9dEsYQ_PNXyeWkmDdloDFm2ENcC5NMfsl0V4l51mq10RPUWrGSX5PDSEvL6sjalC9iOYYdnzOzGSRJAawKeYSwtqMN4qvpVlAPOVWkMJYdQvfk4sW7f0fQdRi9YqDcBCv2IrMkGrYLV6qb4BqOaOGtjUzkFBcpPfbenMAgr7Rs87qNLV3MuAefTZj4_FNMBbI3x"/>
+</div>
+<button class="bg-primary text-on-primary px-md py-sm rounded-lg font-title-md text-title-md hover:bg-primary-container transition-all cursor-pointer active:opacity-80 ml-sm">Add Task</button>
+</div>
+</header>
+<!-- Sidebar & Content Wrapper -->
+<div class="flex pt-16 min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-64px)] w-64 fixed left-0 top-16 bg-surface-container-low border-r border-outline-variant py-lg">
+<div class="px-lg mb-xl">
+<div class="flex items-center gap-sm mb-lg">
+<div class="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center text-on-secondary shadow-sm">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<div>
+<div class="font-title-lg text-title-lg font-black text-primary truncate">Engineering Team</div>
+<div class="font-label-md text-label-md text-on-surface-variant">High Velocity Squad</div>
+</div>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container py-md rounded-lg font-bold flex items-center justify-center gap-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+                    New Board
+                </button>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-md px-lg py-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    All Boards
+                </a>
+<a class="flex items-center gap-md px-lg py-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+                    Team Calendar
+                </a>
+<a class="flex items-center gap-md px-lg py-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                    Project Analytics
+                </a>
+<a class="flex items-center gap-md px-lg py-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+                    Sprint Backlog
+                </a>
+<!-- Active Tab: Archived -->
+<a class="flex items-center gap-md px-lg py-md font-label-md text-label-md bg-secondary-container text-on-secondary-container border-l-4 border-secondary font-bold transition-all" href="#">
+<span class="material-symbols-outlined">archive</span>
+                    Archived
+                </a>
+</nav>
+<div class="px-lg mt-auto pt-lg border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-md py-sm font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+                    Help Center
+                </a>
+<a class="flex items-center gap-md py-sm font-label-md text-label-md text-on-surface-variant hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+                    Log Out
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-lg bg-background">
+<!-- Page Header -->
+<div class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-lg">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-xs">Project Archive</h1>
+<p class="text-body-md text-on-surface-variant max-w-2xl">History of all completed and deprecated projects. Archived projects are read-only but can be restored by workspace administrators.</p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="flex items-center gap-xs px-md py-sm bg-surface border border-outline-variant rounded-lg font-title-md text-title-md hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-md">filter_list</span>
+                        Filters
+                    </button>
+<button class="flex items-center gap-xs px-md py-sm bg-surface border border-outline-variant rounded-lg font-title-md text-title-md hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-md">download</span>
+                        Export List
+                    </button>
+</div>
+</div>
+<!-- Bento Filter Summary -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-xl">
+<div class="bg-surface p-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between h-24">
+<span class="text-label-md font-label-md text-on-surface-variant">TOTAL ARCHIVED</span>
+<span class="text-display-sm font-display-sm text-primary">124</span>
+</div>
+<div class="bg-surface p-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between h-24">
+<span class="text-label-md font-label-md text-on-surface-variant">COMPLETED (2024)</span>
+<span class="text-display-sm font-display-sm text-secondary">86</span>
+</div>
+<div class="bg-surface p-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between h-24">
+<span class="text-label-md font-label-md text-on-surface-variant">STORAGE USED</span>
+<span class="text-display-sm font-display-sm text-primary">12.4 GB</span>
+</div>
+<div class="bg-surface p-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between h-24">
+<span class="text-label-md font-label-md text-on-surface-variant">LAST ARCHIVED</span>
+<span class="text-display-sm font-display-sm text-primary">2D AGO</span>
+</div>
+</div>
+<!-- Table Container -->
+<div class="bg-surface rounded-xl shadow-sm border border-outline-variant/50 overflow-hidden">
+<!-- Table Controls -->
+<div class="p-md border-b border-outline-variant flex flex-col sm:flex-row justify-between items-center gap-md">
+<div class="flex items-center gap-md w-full sm:w-auto">
+<div class="relative w-full sm:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-md py-sm bg-surface-container-low border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-all" placeholder="Search by name, owner, or tag..." type="text"/>
+</div>
+<div class="hidden lg:flex items-center gap-xs">
+<span class="text-label-md font-label-md text-outline">SORT:</span>
+<select class="bg-transparent border-none text-title-md font-title-md text-on-surface-variant focus:ring-0 cursor-pointer">
+<option>Date Archived</option>
+<option>Project Name</option>
+<option>Budget Used</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="text-body-md text-on-surface-variant">Showing 1-10 of 124</span>
+<div class="flex items-center border border-outline-variant rounded-lg overflow-hidden">
+<button class="p-xs hover:bg-surface-container-high disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-xs hover:bg-surface-container-high">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Archive Table -->
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">PROJECT NAME</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">OWNER</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">STATUS</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">DURATION</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">ARCHIVE DATE</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant text-right">ACTIONS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary border border-outline-variant">
+<span class="material-symbols-outlined">cloud_queue</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-primary">Nebula Cloud Migration</div>
+<div class="text-label-sm font-label-sm text-outline flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                                                Legacy Infra
+                                            </div>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] flex items-center justify-center font-bold">JD</div>
+<span class="text-body-md font-body-md text-on-surface">Jane Doe</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-1 bg-on-surface-variant/10 text-on-surface-variant rounded-full font-label-md text-label-md inline-flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">archive</span>
+                                        Archived
+                                    </span>
+</td>
+<td class="px-lg py-md">
+<div class="text-body-md text-on-surface-variant">Jan 2023 - Dec 2023</div>
+<div class="text-label-sm font-label-sm text-outline">12 Months</div>
+</td>
+<td class="px-lg py-md">
+<span class="text-body-md text-on-surface">Dec 15, 2023</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary p-xs rounded-full transition-all">more_vert</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary border border-outline-variant">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-primary">Fintech Integration Q4</div>
+<div class="text-label-sm font-label-sm text-outline flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                                                API Services
+                                            </div>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[10px] flex items-center justify-center font-bold">MK</div>
+<span class="text-body-md font-body-md text-on-surface">Marcus Kane</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-1 bg-on-surface-variant/10 text-on-surface-variant rounded-full font-label-md text-label-md inline-flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">archive</span>
+                                        Archived
+                                    </span>
+</td>
+<td class="px-lg py-md">
+<div class="text-body-md text-on-surface-variant">Oct 2023 - Jan 2024</div>
+<div class="text-label-sm font-label-sm text-outline">4 Months</div>
+</td>
+<td class="px-lg py-md">
+<span class="text-body-md text-on-surface">Jan 05, 2024</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary p-xs rounded-full transition-all">more_vert</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary border border-outline-variant">
+<span class="material-symbols-outlined">campaign</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-primary">Brand Refresh 2.0</div>
+<div class="text-label-sm font-label-sm text-outline flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                                                Marketing
+                                            </div>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed text-[10px] flex items-center justify-center font-bold">AL</div>
+<span class="text-body-md font-body-md text-on-surface">Aria Lee</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-1 bg-on-surface-variant/10 text-on-surface-variant rounded-full font-label-md text-label-md inline-flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">archive</span>
+                                        Archived
+                                    </span>
+</td>
+<td class="px-lg py-md">
+<div class="text-body-md text-on-surface-variant">Jun 2023 - Sep 2023</div>
+<div class="text-label-sm font-label-sm text-outline">3 Months</div>
+</td>
+<td class="px-lg py-md">
+<span class="text-body-md text-on-surface">Sep 28, 2023</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary p-xs rounded-full transition-all">more_vert</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary border border-outline-variant">
+<span class="material-symbols-outlined">security</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-primary">Zero Trust Compliance</div>
+<div class="text-label-sm font-label-sm text-outline flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                                                Cybersec
+                                            </div>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] flex items-center justify-center font-bold">SW</div>
+<span class="text-body-md font-body-md text-on-surface">Sam Wong</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-1 bg-on-surface-variant/10 text-on-surface-variant rounded-full font-label-md text-label-md inline-flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">archive</span>
+                                        Archived
+                                    </span>
+</td>
+<td class="px-lg py-md">
+<div class="text-body-md text-on-surface-variant">Jan 2024 - Mar 2024</div>
+<div class="text-label-sm font-label-sm text-outline">2 Months</div>
+</td>
+<td class="px-lg py-md">
+<span class="text-body-md text-on-surface">Mar 12, 2024</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary p-xs rounded-full transition-all">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer -->
+<div class="p-lg border-t border-outline-variant bg-surface-container-low flex flex-col sm:flex-row justify-between items-center gap-md">
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs">
+<span class="text-label-md font-label-md text-on-surface-variant">Bulk Action:</span>
+<select class="bg-surface border border-outline-variant rounded px-sm py-xs text-label-md font-label-md focus:ring-secondary">
+<option>Select Action</option>
+<option>Restore Selected</option>
+<option>Delete Permanently</option>
+<option>Download Assets</option>
+</select>
+<button class="bg-secondary text-on-secondary px-md py-xs rounded text-label-md font-label-md opacity-50 cursor-not-allowed">Apply</button>
+</div>
+</div>
+<nav class="flex items-center gap-xs">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface transition-all text-label-md font-label-md">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface transition-all text-label-md font-label-md">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface transition-all text-label-md font-label-md">3</button>
+<span class="mx-xs">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface transition-all text-label-md font-label-md">13</button>
+</nav>
+</div>
+</div>
+<!-- Restore Info Panel -->
+<div class="mt-xl p-lg bg-primary-container rounded-xl border border-outline-variant flex items-center gap-lg">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">info</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-secondary-container">Need to restore a project?</h3>
+<p class="text-body-md text-on-primary-container">Archived projects can be brought back to active status at any time. All task history, comments, and file attachments are preserved exactly as they were at the time of archiving.</p>
+</div>
+<button class="ml-auto bg-surface text-primary px-lg py-md rounded-lg font-title-md text-title-md hover:bg-surface-container-high transition-all shrink-0">Learn More</button>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface border-t border-outline-variant flex items-center justify-around z-50">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-label-sm">Boards</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-label-sm">Stats</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">archive</span>
+<span class="text-[10px] font-label-sm">Archive</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label-sm">Profile</span>
+</button>
+</nav>
+<script>
+        // Micro-interactions and effects
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('click', () => {
+                // In a real app, this might navigate to detail or select the row
+                console.log('Row clicked');
+            });
+        });
+
+        // Simple animation on load
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('main').classList.add('opacity-0');
+            setTimeout(() => {
+                document.querySelector('main').classList.remove('opacity-0');
+                document.querySelector('main').classList.add('transition-opacity', 'duration-500', 'opacity-100');
+            }, 100);
+        });
+    </script>
+</body></html>

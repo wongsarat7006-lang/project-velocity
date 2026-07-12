@@ -1,0 +1,566 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Enterprise CRM Overhaul | Project Velocity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#bcc7de",
+                    "tertiary-container": "#35260c",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#001a42",
+                    "on-primary-fixed": "#111c2d",
+                    "on-background": "#1b1b1d",
+                    "on-surface-variant": "#45474c",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e4e2e3",
+                    "tertiary": "#1e1200",
+                    "surface-bright": "#fbf8fa",
+                    "surface-container-low": "#f5f3f4",
+                    "secondary": "#0058be",
+                    "secondary-container": "#2170e4",
+                    "surface-container": "#f0edef",
+                    "on-primary-container": "#8590a6",
+                    "inverse-primary": "#bcc7de",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c5c6cd",
+                    "outline": "#75777d",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "on-secondary-container": "#fefcff",
+                    "on-surface": "#1b1b1d",
+                    "inverse-surface": "#303032",
+                    "surface": "#fbf8fa",
+                    "tertiary-fixed": "#fadfb8",
+                    "surface-variant": "#e4e2e3",
+                    "primary": "#091426",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#dcd9db",
+                    "on-tertiary-container": "#a38c6a",
+                    "secondary-fixed": "#d8e2ff",
+                    "background": "#fbf8fa",
+                    "on-secondary-fixed-variant": "#004395",
+                    "on-tertiary-fixed": "#271902",
+                    "on-primary-fixed-variant": "#3c475a",
+                    "surface-tint": "#545f73",
+                    "tertiary-fixed-dim": "#ddc39d",
+                    "on-tertiary-fixed-variant": "#564427",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#d8e3fb",
+                    "inverse-on-surface": "#f3f0f2",
+                    "primary-container": "#1e293b",
+                    "surface-container-high": "#eae7e9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "column-width-min": "280px",
+                    "column-width-max": "350px",
+                    "lg": "24px",
+                    "margin-page": "24px",
+                    "xl": "32px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "title-md": ["Inter"],
+                    "display-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "title-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "display-sm": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        vertical-align: middle;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        height: 8px;
+        width: 8px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #e4e2e3;
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #c5c6cd;
+      }
+      .bottleneck-glow {
+        box-shadow: 0 0 15px rgba(186, 26, 26, 0.1);
+        border: 1px solid rgba(186, 26, 26, 0.2);
+      }
+      .kanban-column {
+        min-height: 200px;
+      }
+      .draggable-card.dragging {
+        opacity: 0.5;
+        cursor: grabbing;
+      }
+      .nav-link-active {
+        color: var(--tw-color-secondary);
+        border-bottom: 2px solid #0058be;
+        font-weight: 700;
+      }
+      @keyframes float-cursor {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(10px, 5px); }
+      }
+      .collaborator-cursor {
+        animation: float-cursor 3s ease-in-out infinite;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background overflow-hidden h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-lg z-40 border-r border-outline-variant bg-surface-container-low w-64 transition-all duration-300">
+<div class="px-lg mb-md">
+<div class="flex items-center gap-md mb-sm">
+<img alt="Project Velocity Logo" class="w-10 h-10 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAcQFB06Lt-Tyd2XgHGMg0HvBIMbymf0XEjnoQcVWaiooLCFnYi5IvFdLU4ZEyuCCDIC3Ik5mKTTW7oX_FQ0JdEC4SM1dtXw1iFKomskh2bvvR3mv9cKJoeR3aa7hD9ndxbmv9Bz42BDW3IkR4A3lt0Eub74E7lIAC9Wk1fCzKh__9--LHELSIRQAw5GLa2ETbsEsAGY_IAjbZPPF6049HEdm8fNyZ0uJZNrZGUkLudJOguxsgT5hp">
+<div>
+<h1 class="font-headline-md text-headline-md text-primary">Project Velocity</h1>
+<p class="text-label-sm text-on-surface-variant">Enterprise Management</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col font-label-md text-label-md" id="side-nav">
+<a class="nav-item flex items-center gap-md bg-secondary-container text-on-secondary-container border-l-4 border-secondary px-md py-sm active:scale-95 transition-all cursor-pointer" href="{{DATA:SCREEN:SCREEN_12}}">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="">All Boards</span>
+</a>
+<a class="nav-item flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high hover:text-primary active:scale-95 transition-all cursor-pointer" href="{{DATA:SCREEN:SCREEN_132}}">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="">Team Calendar</span>
+</a>
+<a class="nav-item flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high hover:text-primary active:scale-95 transition-all cursor-pointer" href="{{DATA:SCREEN:SCREEN_13}}">
+<span class="material-symbols-outlined">analytics</span>
+<span class="">Project Analytics</span>
+</a>
+<a class="nav-item flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high hover:text-primary active:scale-95 transition-all cursor-pointer" href="{{DATA:SCREEN:SCREEN_133}}">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="">Sprint Backlog</span>
+</a>
+<a class="nav-item flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high hover:text-primary active:scale-95 transition-all cursor-pointer" href="{{DATA:SCREEN:SCREEN_129}}">
+<span class="material-symbols-outlined">archive</span>
+<span class="">Archived</span>
+</a>
+</nav>
+<div class="px-md mt-auto">
+<button class="w-full py-sm bg-primary text-on-primary font-title-md text-title-md rounded-lg shadow-sm active:scale-95 hover:bg-primary/90 transition-all mb-md">
+      New Sprint
+    </button>
+<div class="border-t border-outline-variant pt-md space-y-sm">
+<a class="flex items-center gap-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="">Help Center</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-error transition-colors cursor-pointer" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="">Log Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col h-screen relative md:pl-64">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-lg h-16 z-50 bg-surface shadow-sm border-b border-outline-variant/30">
+<div class="flex items-center space-x-lg">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Board View</h1>
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="pl-xl pr-md py-xs bg-surface-container-low border border-outline-variant rounded-full text-body-md focus:ring-2 focus:ring-secondary focus:border-transparent transition-all outline-none w-64" placeholder="Search tasks..." type="text">
+</div>
+</div>
+<nav class="hidden lg:flex items-center space-x-md font-title-md text-title-md" id="top-nav">
+<a class="top-nav-link text-secondary border-b-2 border-secondary font-bold pb-1 transition-all cursor-pointer" href="{{DATA:SCREEN:SCREEN_12}}">Board</a>
+<a class="top-nav-link text-on-surface-variant font-medium hover:text-secondary transition-all cursor-pointer pb-1 border-b-2 border-transparent" href="{{DATA:SCREEN:SCREEN_4}}">Timeline</a>
+<a class="top-nav-link text-on-surface-variant font-medium hover:text-secondary transition-all cursor-pointer pb-1 border-b-2 border-transparent" href="{{DATA:SCREEN:SCREEN_13}}">Reports</a>
+<a class="top-nav-link text-on-surface-variant font-medium hover:text-secondary transition-all cursor-pointer pb-1 border-b-2 border-transparent" href="{{DATA:SCREEN:SCREEN_8}}">Files</a>
+</nav>
+<div class="flex items-center space-x-md">
+<div class="flex items-center space-x-sm">
+<!-- Collaborator Joining Indicator -->
+<div class="flex items-center mr-md border-r border-outline-variant pr-md">
+<div class="flex -space-x-2 relative group">
+<img alt="Active user" class="w-7 h-7 rounded-full border-2 border-surface object-cover animate-pulse shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOQx8QrpRF70TC95LV8TMTFFb0-8UQC7veBisyBkkXE2V2G7gtJw2AG5UqPwBkmMmhncELbVQCsiKsYP4aUpdaCK_W_kbK91TNVUumZdrHA0Ns9OYmJINOB8_3mPm24zNWE6wk6vQ8G1-EDuJ1xOMvnsg9QEnUHthCocLYqF15BaMwBZ3_iCC-7D_Z1a-5LW4LClkzUhKGLZbe6c-mvPCoZPSBIHXzXbnc_jGDBkd_hrERva5wHP_Q">
+<div class="absolute -top-1 -right-1 w-3 h-3 bg-green-500 border-2 border-surface rounded-full"></div>
+<span class="ml-4 text-label-sm text-on-surface-variant font-medium whitespace-nowrap self-center hidden group-hover:inline-block">Alex is viewing</span>
+</div>
+</div>
+<button class="p-sm text-on-surface-variant hover:text-secondary transition-colors active:opacity-80 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-sm right-sm w-2 h-2 bg-error rounded-full border border-surface"></span>
+</button>
+<button class="p-sm text-on-surface-variant hover:text-secondary transition-colors active:opacity-80">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<button class="flex items-center space-x-xs px-md py-sm bg-secondary text-on-secondary rounded-lg font-title-md text-title-md active:opacity-80 transition-all hover:shadow-lg">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="">Create Task</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full border-2 border-surface object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAcQFB06Lt-Tyd2XgHGMg0HvBIMbymf0XEjnoQcVWaiooLCFnYi5IvFdLU4ZEyuCCDIC3Ik5mKTTW7oX_FQ0JdEC4SM1dtXw1iFKomskh2bvvR3mv9cKJoeR3aa7hD9ndxbmv9Bz42BDW3IkR4A3lt0Eub74E7lIAC9Wk1fCzKh__9--LHELSIRQAw5GLa2ETbsEsAGY_IAjbZPPF6049HEdm8fNyZ0uJZNrZGUkLudJOguxsgT5hp">
+</div>
+</header>
+<!-- Kanban Board Area -->
+<main class="flex-1 overflow-x-auto p-gutter bg-background custom-scrollbar">
+<div class="flex h-full space-x-gutter min-w-max pb-md relative">
+<!-- Fake collaborator cursor -->
+<div class="absolute z-[100] collaborator-cursor pointer-events-none" id="guest-cursor">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-secondary text-[24px]">near_me</span>
+<span class="bg-secondary text-on-secondary text-[10px] px-1.5 py-0.5 rounded shadow-sm font-bold">Sarah</span>
+</div>
+</div>
+<!-- Column: Backlog -->
+<div class="w-[300px] flex flex-col space-y-md shrink-0">
+<div class="flex items-center justify-between px-xs">
+<div class="flex items-center space-x-sm">
+<h3 class="font-title-md text-title-md text-on-surface">Backlog</h3>
+<span class="column-count px-sm py-xs bg-surface-container-highest text-on-surface-variant rounded-full text-[10px] font-bold">2</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="kanban-column flex flex-col space-y-md transition-colors border-2 border-transparent" id="column-backlog">
+<!-- Card 1 -->
+<div class="draggable-card bg-surface-container-lowest p-md rounded-lg shadow-sm border border-outline-variant hover:shadow-md transition-all cursor-grab group active:cursor-grabbing" draggable="true">
+<div class="flex items-center space-x-xs mb-sm">
+<span class="px-sm py-xs bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold rounded uppercase">Documentation</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-xs group-hover:text-secondary transition-colors">Update Documentation</h4>
+<p class="text-body-md text-on-surface-variant mb-md line-clamp-2">Ensure all new API endpoints for the CRM expansion are documented in the internal wiki.</p>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-1">
+<img class="w-6 h-6 rounded-full border border-surface object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOQx8QrpRF70TC95LV8TMTFFb0-8UQC7veBisyBkkXE2V2G7gtJw2AG5UqPwBkmMmhncELbVQCsiKsYP4aUpdaCK_W_kbK91TNVUumZdrHA0Ns9OYmJINOB8_3mPm24zNWE6wk6vQ8G1-EDuJ1xOMvnsg9QEnUHthCocLYqF15BaMwBZ3_iCC-7D_Z1a-5LW4LClkzUhKGLZbe6c-mvPCoZPSBIHXzXbnc_jGDBkd_hrERva5wHP_Q">
+</div>
+<div class="flex items-center space-x-sm text-on-surface-variant">
+<div class="flex items-center space-x-xs"><span class="material-symbols-outlined text-[14px]">chat_bubble</span><span class="text-label-sm">3</span></div>
+<div class="flex items-center space-x-xs"><span class="material-symbols-outlined text-[14px]">attach_file</span><span class="text-label-sm">1</span></div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="draggable-card bg-surface-container-lowest p-md rounded-lg shadow-sm border border-outline-variant hover:shadow-md transition-all cursor-grab group active:cursor-grabbing" draggable="true">
+<div class="flex items-center space-x-xs mb-sm">
+<span class="px-sm py-xs bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold rounded uppercase">Backend</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-xs group-hover:text-secondary transition-colors">Refactor API</h4>
+<p class="text-body-md text-on-surface-variant mb-md line-clamp-2">Optimize the legacy query structures to improve data retrieval speeds for customer records.</p>
+<div class="flex items-center justify-between">
+<img class="w-6 h-6 rounded-full border border-surface object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDET-NYlpSR5TP6YHYyb2zwu7em7ArUsyUuGJvkLn3g28tpZ_FkEDu7QvWPA4JUbCyFuI_PplUzBYf8YbEtccm2OwXzBJESImn5LknXM87ykgX9iR3rtuNtKpS0KGaQBYCXdnucNrsu1fyR8x1mZDHeMkz_oBhT-bBuXtfXsN2zYXcPNBMiK6SPgLkaxa6rXX3iWRsBte99GCCf_wZKKmpW4NUOKpabKUF8Qq6ziKElbO9kNbyEmE2P">
+<div class="flex items-center space-x-sm text-on-surface-variant">
+<div class="flex items-center space-x-xs"><span class="material-symbols-outlined text-[14px]">chat_bubble</span><span class="text-label-sm">8</span></div>
+</div>
+</div>
+</div>
+<button class="py-sm border-2 border-dashed border-outline-variant rounded-lg text-on-surface-variant font-label-md flex items-center justify-center hover:bg-surface-container hover:border-outline transition-all">
+<span class="material-symbols-outlined mr-xs">add</span> Add Card
+</button>
+</div>
+</div>
+<!-- Column: To Do -->
+<div class="w-[300px] flex flex-col space-y-md shrink-0">
+<div class="flex items-center justify-between px-xs">
+<div class="flex items-center space-x-sm">
+<h3 class="font-title-md text-title-md text-on-surface">To Do</h3>
+<span class="column-count px-sm py-xs bg-surface-container-highest text-on-surface-variant rounded-full text-[10px] font-bold">2</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="kanban-column flex flex-col space-y-md transition-colors border-2 border-transparent" id="column-todo">
+<!-- Card 1 -->
+<div class="draggable-card bg-surface-container-lowest p-md rounded-lg shadow-sm border border-outline-variant hover:shadow-md transition-all cursor-grab group active:cursor-grabbing" draggable="true">
+<div class="flex items-center space-x-xs mb-sm">
+<span class="px-sm py-xs bg-primary-fixed text-on-primary-fixed text-[10px] font-bold rounded uppercase">Design</span>
+<span class="px-sm py-xs bg-error-container text-on-error-container text-[10px] font-bold rounded uppercase">High Priority</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-xs group-hover:text-secondary transition-colors">Login Page Redesign</h4>
+<p class="text-body-md text-on-surface-variant mb-md line-clamp-2">Complete the Figma wireframes for the new SSO login flow and branding updates.</p>
+<div class="flex items-center justify-between">
+<img class="w-6 h-6 rounded-full border border-surface object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjBOTFvfSMAA4ncGJZwv_9MYmFlPS-cD9GmwM6OgcxV7xAs0yB8i1C9tWM8CdX7BAhib23Hxx9l-jv5NPeYLtoDQVizlDl57iAf4M7aK_NqQyetAJzo2z5YXZIAISyrLwOJCarGJy7ZMk_FxxvvoxsD9l1xXZ_1SSD3L3uOlLHo3mYRlChm-uwQBHe3DQsHxph2Rm9ul6TC5TqakC03SoIPxuuCxCO3d-pioRLu5d4JzH66BNBKTkZ">
+<div class="flex items-center space-x-sm text-on-surface-variant">
+<div class="flex items-center space-x-xs"><span class="material-symbols-outlined text-[14px]">attach_file</span><span class="text-label-sm">4</span></div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="draggable-card bg-surface-container-lowest p-md rounded-lg shadow-sm border border-outline-variant hover:shadow-md transition-all cursor-grab group active:cursor-grabbing" draggable="true">
+<div class="flex items-center space-x-xs mb-sm">
+<span class="px-sm py-xs bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold rounded uppercase">Backend</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-xs group-hover:text-secondary transition-colors">Database Migration</h4>
+<p class="text-body-md text-on-surface-variant mb-md line-clamp-2">Schedule and execute the primary SQL to NoSQL migration for the activity log module.</p>
+<div class="flex items-center justify-between">
+<img class="w-6 h-6 rounded-full border border-surface object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALd8PDa2wY6JimZr4YTPFkLOUwb_nvIerPLQKDllM_FV_-f6Du_UFPWJqkBP7nTfZyz6hE-qkwcP0470PkPv7tVxQv0uyqO7lu-AcujYY0ZSpL78_1h3xhkR19i7sOPHO1R9DCQ4n5BdwKnoNcBWOuw4PyOmmbzLr4deeatFB4aPFlI1BJH6uWfJ8Zz7-oGO4K0AmvEBSHmcJtsjLDBdp_zkbnz59CIt-y6sMrDXSYEjxc3BIvTH21">
+<div class="flex items-center space-x-sm text-on-surface-variant">
+<div class="flex items-center space-x-xs"><span class="material-symbols-outlined text-[14px]">chat_bubble</span><span class="text-label-sm">2</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: In Progress (BOTTLENECK) -->
+<div class="w-[300px] flex flex-col space-y-md shrink-0 bottleneck-glow rounded-xl p-xs -m-xs bg-error-container/5">
+<div class="flex items-center justify-between px-xs pt-xs">
+<div class="flex items-center space-x-sm">
+<h3 class="font-title-md text-title-md text-error">In Progress</h3>
+<span class="column-count px-sm py-xs bg-error text-on-error rounded-full text-[10px] font-bold">3</span>
+<span class="flex items-center space-x-1 animate-pulse">
+<span class="material-symbols-outlined text-error text-[16px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="text-error font-bold text-[10px] uppercase">Bottleneck</span>
+</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="kanban-column flex flex-col space-y-md px-xs pb-xs transition-colors border-2 border-transparent" id="column-inprogress">
+<!-- Card 1 -->
+<div class="draggable-card bg-surface-container-lowest p-md rounded-lg shadow-sm border border-outline-variant hover:shadow-md transition-all cursor-grab group active:cursor-grabbing" draggable="true">
+<div class="flex items-center space-x-xs mb-sm">
+<span class="px-sm py-xs bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-bold rounded uppercase">Security</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-xs group-hover:text-secondary transition-colors">Mobile App Auth</h4>
+<p class="text-body-md text-on-surface-variant mb-md line-clamp-2">Debugging OAuth handshake issues on the iOS client integration for Enterprise users.</p>
+<div class="w-full bg-surface-container-high h-1 rounded-full overflow-hidden mb-md">
+<div class="bg-secondary h-full" style="width: 65%;"></div>
+</div>
+<div class="flex items-center justify-between">
+<img class="w-6 h-6 rounded-full border border-surface object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBX4-ZUVAYCn4vlu2SN2pRlSBmDkUP9-YS7vFCLXeeQEfnStYhmgbFjvNfIFvf8ZefTIVrs809Q1GD-5Tx3O8DYbPY8zKo2KzY9uYmRA-mTFPs0LuA8CYsAozXEugfFGgbTnAGdhLZnryMcapGDOuoaywCTvPh2nuqGfTU-QNy2HNwBKsSj27W2myCFw4vlVK_Rckbp0W7yrEkOFIQdPONmd_Iap_sO_qujndxx058_ThFBZYVlmKe">
+<div class="flex items-center space-x-sm text-on-surface-variant">
+<div class="flex items-center space-x-xs"><span class="material-symbols-outlined text-[14px]">chat_bubble</span><span class="text-label-sm">12</span></div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="draggable-card bg-surface-container-lowest p-md rounded-lg shadow-sm border border-outline-variant hover:shadow-md transition-all cursor-grab group active:cursor-grabbing" draggable="true">
+<div class="flex items-center space-x-xs mb-sm">
+<span class="px-sm py-xs bg-primary-fixed text-on-primary-fixed text-[10px] font-bold rounded uppercase">Design</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-xs group-hover:text-secondary transition-colors">UI Kit Expansion</h4>
+<p class="text-body-md text-on-surface-variant mb-md line-clamp-2">Developing new data visualization components for the dashboard analytics view.</p>
+<div class="w-full bg-surface-container-high h-1 rounded-full overflow-hidden mb-md">
+<div class="bg-secondary h-full" style="width: 40%;"></div>
+</div>
+<div class="flex items-center justify-between">
+<img class="w-6 h-6 rounded-full border border-surface object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA7yTfH5seBgfaCTbHagDJw3BQ-03itSmUQMus4HgEpvKrP0EttGScixGN-2Zg1RsAAlsqvRvpZ0-7GDrokQqnu4Q_U8mXWf5Ml4dJXhLOKI6_6viJ0K91siqENIT7EWAmwArxLNt4BxlOyYEpZtksPOitAwufUi5MegINcJd45nfykweaflnLDRNsQVgYJiiCyhi7OjgafFVIzyZE7FeMMgCXptByv5p7samGMBjeETzO76h-rdAt">
+<div class="flex items-center space-x-sm text-on-surface-variant">
+<div class="flex items-center space-x-xs"><span class="material-symbols-outlined text-[14px]">attach_file</span><span class="text-label-sm">2</span></div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="draggable-card bg-surface-container-lowest p-md rounded-lg shadow-sm border border-outline-variant hover:shadow-md transition-all cursor-grab group active:cursor-grabbing" draggable="true">
+<div class="flex items-center space-x-xs mb-sm">
+<span class="px-sm py-xs bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold rounded uppercase">DevOps</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-xs group-hover:text-secondary transition-colors">Cloud Deployment</h4>
+<p class="text-body-md text-on-surface-variant mb-md line-clamp-2">Scaling the Kubernetes cluster to handle increased traffic from the regional beta rollout.</p>
+<div class="w-full bg-surface-container-high h-1 rounded-full overflow-hidden mb-md">
+<div class="bg-secondary h-full" style="width: 85%;"></div>
+</div>
+<div class="flex items-center justify-between">
+<img class="w-6 h-6 rounded-full border border-surface object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7y7Gt4l1zncJxCBbJJmoZlVQL2phDD46Hz0uXMe5UA5A5v7Jo0AZ7saeiZx_E7bicTl9YMUWISTCEJMHiQ2lu8bjDV2wsg-YiSTQkCb36OMlKIzN7ouNq2W27_sAofL15LXqMaeR0y4YOx60P1y1TatoLytws_LtR5VanHgrJOzXEZ2z53ACsYcNMfg5ZR7e7oeoUmF8wdJBKrR12EBKtJaEf8-RNl0-uBVfB-aQksDYW38YcVQjk">
+</div>
+</div>
+</div>
+</div>
+<!-- Column: In Review -->
+<div class="w-[300px] flex flex-col space-y-md shrink-0">
+<div class="flex items-center justify-between px-xs">
+<div class="flex items-center space-x-sm">
+<h3 class="font-title-md text-title-md text-on-surface">In Review</h3>
+<span class="column-count px-sm py-xs bg-surface-container-highest text-on-surface-variant rounded-full text-[10px] font-bold">1</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="kanban-column flex flex-col space-y-md transition-colors border-2 border-transparent" id="column-review">
+<!-- Card 1 -->
+<div class="draggable-card bg-surface-container-lowest p-md rounded-lg shadow-sm border border-outline-variant hover:shadow-md transition-all cursor-grab group active:cursor-grabbing" draggable="true">
+<div class="flex items-center space-x-xs mb-sm">
+<span class="px-sm py-xs bg-error-container text-on-error-container text-[10px] font-bold rounded uppercase">Security Audit</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-xs group-hover:text-secondary transition-colors">Security Audit</h4>
+<p class="text-body-md text-on-surface-variant mb-md line-clamp-2">Final verification of the penetration testing results for the data encryption layer.</p>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-1">
+<img class="w-6 h-6 rounded-full border border-surface object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk6x7Nrd7sMKP6JO1-2uJaCCTiKJMAZ6r3eoM492GqPH7bD9a_nppXNQS5UDUAat7acNsSpE-b_1g_RzCCJwDG0qfSMu85qmvdvfZ9ka0o-K48PaPvOR6IfwpIvgpI003O5LzAqnIGPHzHNNZU5gUPBjv9-mOQNL6vEhNAYg4Bl_YhJjcYGE1ZMPb7o7SdEyc81brSTmpCNMe7y73BaHtCmgq1dbPA4euwBMCo8Hm7WGNsALHE-YAm">
+<img class="w-6 h-6 rounded-full border border-surface object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPdxHqUYlAtj6gyjPu3xIcMNPrDeBkP_bJz67hFE2FzLtfWW4aDOVLN0PsK83a1VK3w34sVf60dHFS6I6JVgw8dfjmqJqCELQMwE8s0_0xFoh9KmRiQBrEo4Jout_pU7zp5XJXCM9PLcfwjGZ2seDrX8OqAaaam2TRwgLv0NH_QMVzmSyu6NzG8Ug7NVDgJT2mHNUL-H8bk3TsPkIbQq5UxSUI2pu0mTbhThda5iRf6qpdtmxlYdv1">
+</div>
+<div class="flex items-center space-x-sm text-on-surface-variant">
+<div class="flex items-center space-x-xs"><span class="material-symbols-outlined text-[14px]">chat_bubble</span><span class="text-label-sm">5</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Done -->
+<div class="w-[300px] flex flex-col space-y-md shrink-0">
+<div class="flex items-center justify-between px-xs">
+<div class="flex items-center space-x-sm">
+<h3 class="font-title-md text-title-md text-on-surface">Done</h3>
+<span class="column-count px-sm py-xs bg-secondary-fixed text-on-secondary-fixed-variant rounded-full text-[10px] font-bold">2</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="kanban-column flex flex-col space-y-md opacity-75 transition-colors border-2 border-transparent" id="column-done">
+<!-- Card 1 -->
+<div class="bg-surface-container-low p-md rounded-lg shadow-sm border border-outline-variant transition-all cursor-pointer grayscale-[0.5]">
+<div class="flex items-center space-x-xs mb-sm">
+<span class="px-sm py-xs bg-outline-variant text-on-surface-variant text-[10px] font-bold rounded uppercase">Research</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-xs line-through">Stakeholder Interview</h4>
+<p class="text-body-md text-on-surface-variant mb-md line-clamp-2">Conducted 12 interviews with regional sales heads to gather requirements for the new CRM.</p>
+<div class="flex items-center justify-between">
+<img class="w-6 h-6 rounded-full border border-surface object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqOl2wSZNszvVKV0fEYjV2tXlQSATdcPFD4lxn3NWmYoH_1ZNGqBDcZIocostqO68Yj089cO4Uxtr6lW2N_DeS09YJe64kl6sewYQbUJYTApDRYp2Qh-PvyfSzeGvQbPthLKYQuJaWGOVrV2BTNHwoY7L5FQthVZbeKExkO5sgBglDyU-n6okqW1CzZYDnBVQ7AiHfMnR8NAlbx0tnPcquaVntRHV8Mq6JeDItPZkhRHMI5P-wZkWU">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-low p-md rounded-lg shadow-sm border border-outline-variant transition-all cursor-pointer grayscale-[0.5]">
+<div class="flex items-center space-x-xs mb-sm">
+<span class="px-sm py-xs bg-outline-variant text-on-surface-variant text-[10px] font-bold rounded uppercase">Design</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-xs line-through">Initial Wireframes</h4>
+<p class="text-body-md text-on-surface-variant mb-md line-clamp-2">Low-fidelity mockups for the dashboard and customer profile views.</p>
+<div class="flex items-center justify-between">
+<img class="w-6 h-6 rounded-full border border-surface object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNsLDCD2M4ZjMxAgkdBLA8e6RhmAABadEFRl_HfO0Fiz_XVVLgGjPEnUDgeeKw6zZ_JUlgIDRe0EFJkAEk0xmLPpnASlW1q3QL0LOXcxvIrd4LPSTQjM8fYQWsRVYKWnUzSUXUHi__KuTRB43ENe6sJQ3AmGp7yX1t4DCzNh6MxNllTErma4c1J8dWRqd7mvzwIdeduJG0IuYMTm8rBm2JQIS0KpDCI9KiotuGNxC5Dq2GreR9qMYt">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: New Column -->
+<div class="w-[300px] flex flex-col space-y-md shrink-0">
+<button class="h-10 border-2 border-dashed border-outline-variant rounded-lg text-on-surface-variant font-label-md flex items-center justify-center hover:bg-surface-container hover:border-outline transition-all group">
+<span class="material-symbols-outlined mr-xs group-hover:scale-110 transition-transform">add_column_left</span> Add Column
+</button>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) Mobile only -->
+<button class="md:hidden fixed bottom-lg right-lg w-14 h-14 bg-secondary text-on-secondary rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+</div>
+<!-- Micro-interaction & Functionality Script -->
+<script>
+        // Drag and Drop Implementation
+        const draggables = document.querySelectorAll('.draggable-card');
+        const columns = document.querySelectorAll('.kanban-column');
+
+        draggables.forEach(draggable => {
+            draggable.addEventListener('dragstart', () => {
+                draggable.classList.add('dragging');
+            });
+
+            draggable.addEventListener('dragend', () => {
+                draggable.classList.remove('dragging');
+                updateCounts();
+            });
+        });
+
+        columns.forEach(column => {
+            column.addEventListener('dragover', e => {
+                e.preventDefault();
+                const afterElement = getDragAfterElement(column, e.clientY);
+                const draggable = document.querySelector('.dragging');
+                if (afterElement == null) {
+                    column.appendChild(draggable);
+                } else {
+                    column.insertBefore(draggable, afterElement);
+                }
+            });
+        });
+
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.draggable-card:not(.dragging)')];
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+
+        function updateCounts() {
+            document.querySelectorAll('.kanban-column').forEach(col => {
+                const count = col.querySelectorAll('.draggable-card, .bg-surface-container-low').length;
+                const badge = col.parentElement.querySelector('.column-count');
+                if (badge) badge.innerText = count;
+            });
+        }
+
+        // Search Bar Focus Effect
+        const searchInput = document.querySelector('input[placeholder="Search tasks..."]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.replace('w-64', 'w-80');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.replace('w-80', 'w-64');
+        });
+
+        // Small mouse movement for "guest cursor" to simulate activity
+        const guestCursor = document.getElementById('guest-cursor');
+        document.addEventListener('mousemove', (e) => {
+            // Optional: make guest cursor follow loosely or stay offset
+            // For this version we let the CSS animation handle the "living" feel
+        });
+
+        // Pulse effect on random active card every few seconds
+        setInterval(() => {
+            const cards = document.querySelectorAll('.draggable-card');
+            const randomCard = cards[Math.floor(Math.random() * cards.length)];
+            randomCard.classList.add('ring-2', 'ring-secondary/20');
+            setTimeout(() => randomCard.classList.remove('ring-2', 'ring-secondary/20'), 2000);
+        }, 5000);
+
+    </script>
+
+
+</body></html>

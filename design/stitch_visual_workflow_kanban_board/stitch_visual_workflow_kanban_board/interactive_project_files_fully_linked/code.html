@@ -1,0 +1,503 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Project Velocity - File Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#35260c",
+                        "primary-fixed": "#d8e3fb",
+                        "on-tertiary-fixed-variant": "#564427",
+                        "surface-tint": "#545f73",
+                        "surface-variant": "#e4e2e3",
+                        "surface-container-highest": "#e4e2e3",
+                        "on-secondary-fixed-variant": "#004395",
+                        "surface": "#fbf8fa",
+                        "on-primary-fixed": "#111c2d",
+                        "outline-variant": "#c5c6cd",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#8590a6",
+                        "tertiary-fixed": "#fadfb8",
+                        "outline": "#75777d",
+                        "on-tertiary-fixed": "#271902",
+                        "on-surface-variant": "#45474c",
+                        "tertiary-fixed-dim": "#ddc39d",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "inverse-surface": "#303032",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#a38c6a",
+                        "primary-container": "#1e293b",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#eae7e9",
+                        "primary-fixed-dim": "#bcc7de",
+                        "primary": "#091426",
+                        "on-surface": "#1b1b1d",
+                        "surface-container": "#f0edef",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#0058be",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dcd9db",
+                        "surface-container-low": "#f5f3f4",
+                        "on-background": "#1b1b1d",
+                        "surface-bright": "#fbf8fa",
+                        "on-secondary-fixed": "#001a42",
+                        "secondary-container": "#2170e4",
+                        "inverse-primary": "#bcc7de",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "background": "#fbf8fa",
+                        "inverse-on-surface": "#f3f0f2",
+                        "tertiary": "#1e1200",
+                        "on-secondary-container": "#fefcff",
+                        "secondary-fixed": "#d8e2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xl": "32px",
+                        "unit": "4px",
+                        "column-width-min": "280px",
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "margin-page": "24px",
+                        "lg": "24px",
+                        "column-width-max": "350px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-sm": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-sm": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .file-row:hover .file-actions { opacity: 1; }
+        .file-actions { opacity: 0; transition: opacity 0.2s; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c5c6cd; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #75777d; }
+
+        /* Drag and Drop State */
+        .drag-over {
+            border-color: #0058be !important;
+            background-color: #f0edef !important;
+            transform: scale(1.01);
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .nav-link-active {
+            background-color: #f0edef;
+            color: #091426;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-lg z-40 border-r border-outline-variant dark:border-outline bg-surface-container-low dark:bg-tertiary-container w-[280px]">
+<div class="px-md mb-xl">
+<div class="flex items-center gap-sm mb-xs">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">opacity</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed">Project Velocity</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Enterprise Management</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-unit px-xs">
+<a class="flex items-center gap-md text-on-surface-variant dark:text-outline-variant px-md py-sm hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors group rounded-lg" href="{{DATA:SCREEN:SCREEN_12}}">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">All Boards</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-outline-variant px-md py-sm hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors group rounded-lg" href="{{DATA:SCREEN:SCREEN_132}}">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Team Calendar</span>
+</a>
+<a class="flex items-center gap-md bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary border-l-4 border-secondary dark:border-secondary-fixed px-md py-sm rounded-lg" href="{{DATA:SCREEN:SCREEN_13}}">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Project Analytics</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-outline-variant px-md py-sm hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors group rounded-lg" href="{{DATA:SCREEN:SCREEN_133}}">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-md text-label-md">Sprint Backlog</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-outline-variant px-md py-sm hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors group rounded-lg" href="{{DATA:SCREEN:SCREEN_129}}">
+<span class="material-symbols-outlined">archive</span>
+<span class="font-label-md text-label-md">Archived</span>
+</a>
+</nav>
+<div class="px-md mt-auto">
+<button class="w-full bg-secondary text-on-secondary py-md rounded-xl font-title-md text-title-md flex items-center justify-center gap-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined">add</span>
+                New Sprint
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-[280px] flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-lg h-16 z-50 bg-surface dark:bg-surface-dim shadow-sm">
+<div class="flex items-center gap-xl">
+<div class="flex items-center bg-surface-container-high rounded-full px-md py-xs w-80 focus-within:ring-2 focus-within:ring-secondary/30 transition-all">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full ml-sm" placeholder="Search files..." type="text">
+</div>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="text-on-surface-variant dark:text-outline-variant font-medium hover:text-secondary transition-colors font-title-md text-title-md py-4" href="{{DATA:SCREEN:SCREEN_12}}">Board</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-medium hover:text-secondary transition-colors font-title-md text-title-md py-4" href="{{DATA:SCREEN:SCREEN_4}}">Timeline</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-medium hover:text-secondary transition-colors font-title-md text-title-md py-4" href="{{DATA:SCREEN:SCREEN_2}}">Reports</a>
+<a class="text-secondary dark:text-secondary-fixed border-b-2 border-secondary dark:border-secondary-fixed font-bold py-4 font-title-md text-title-md" href="#">Files</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<button class="bg-secondary text-on-secondary px-lg py-sm rounded-lg font-title-md text-title-md active:opacity-80 transition-all hover:bg-secondary/90">Create Task</button>
+<div class="flex items-center gap-sm text-outline">
+<button class="p-xs hover:text-secondary transition-colors rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-xs hover:text-secondary transition-colors rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="w-10 h-10 rounded-full border border-outline-variant overflow-hidden cursor-pointer hover:border-secondary transition-colors">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnFMJb1RWAM7X8eBvbvpSoUdGtmXAQnazguqyGVoEe3HocLjtrrFlhwBU8ldfRTPyb8R2D7BHB0aQcCaqg3whakPmWNIgdBxCBBH0xPL5f2CcQaKRqQaj2Nf9os5GlAkf0l-DqHUxrk8fkzs3s141EG65Ei14j5xmeolVH-6ScwSK_dnDMg_l_iw0WL2F2tWalge3v6A9bcZWucvk6xM2PviDKLz6aCrSIjyxiHSCyWft0_ZyCHiiN">
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="flex-1 overflow-y-auto p-lg space-y-lg" id="drop-zone-main">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-xs text-on-surface-variant mb-xs">
+<a class="font-label-md text-label-md hover:text-secondary" href="#">Projects</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="font-label-md text-label-md hover:text-secondary" href="#">CRM Modernization</a>
+</nav>
+<h2 class="font-display-sm text-display-sm text-primary">Enterprise CRM Overhaul</h2>
+<p class="text-on-surface-variant font-body-md text-body-md mt-xs">Central repository for all project assets, technical documentation, and design specs.</p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="flex items-center gap-xs px-md py-sm rounded-lg border border-outline-variant hover:bg-surface-container hover:border-outline transition-all text-on-surface-variant font-title-md text-title-md active:scale-95" onclick="console.log('Filter clicked')">
+<span class="material-symbols-outlined">filter_list</span>
+                        Filter
+                    </button>
+<button class="flex items-center gap-xs px-md py-sm rounded-lg bg-secondary text-on-secondary font-title-md text-title-md active:scale-95 transition-all hover:bg-secondary/90 hover:shadow-lg" onclick="triggerFileUpload()">
+<span class="material-symbols-outlined">cloud_upload</span>
+                        Upload New File
+                    </button>
+<input class="hidden" id="file-upload-input" multiple="" type="file">
+</div>
+</div>
+<!-- Bento Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+<div class="p-md bg-surface-container rounded-xl border border-outline-variant/30 flex items-center gap-md hover:shadow-md transition-shadow cursor-default">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Total Files</p>
+<p class="font-headline-md text-headline-md text-primary">1,284</p>
+</div>
+</div>
+<div class="p-md bg-surface-container rounded-xl border border-outline-variant/30 flex items-center gap-md hover:shadow-md transition-shadow cursor-default">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">storage</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Storage Used</p>
+<p class="font-headline-md text-headline-md text-primary">12.4 GB</p>
+</div>
+</div>
+<div class="p-md bg-surface-container rounded-xl border border-outline-variant/30 flex items-center gap-md hover:shadow-md transition-shadow cursor-default">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">update</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Modified (24h)</p>
+<p class="font-headline-md text-headline-md text-primary">42</p>
+</div>
+</div>
+<div class="p-md bg-surface-container rounded-xl border border-outline-variant/30 flex items-center gap-md hover:shadow-md transition-shadow cursor-default">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Collaborators</p>
+<p class="font-headline-md text-headline-md text-primary">18</p>
+</div>
+</div>
+</div>
+<!-- File Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/50 overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/30">
+<th class="px-lg py-md font-title-md text-title-md text-on-surface-variant">File Name</th>
+<th class="px-lg py-md font-title-md text-title-md text-on-surface-variant">Type</th>
+<th class="px-lg py-md font-title-md text-title-md text-on-surface-variant">Size</th>
+<th class="px-lg py-md font-title-md text-title-md text-on-surface-variant">Last Modified</th>
+<th class="px-lg py-md font-title-md text-title-md text-on-surface-variant">Owner</th>
+<th class="px-lg py-md text-right"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<!-- File 1 -->
+<tr class="file-row hover:bg-secondary/5 transition-all group cursor-pointer">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary text-[28px] group-hover:scale-110 transition-transform">picture_as_pdf</span>
+<div>
+<p class="font-title-md text-title-md text-primary">System Architecture v2.4.pdf</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">High-level technical diagram for CRM scaling</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-xs bg-error-container text-on-error-container rounded font-label-md text-label-md uppercase tracking-wider">PDF</span>
+</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">14.2 MB</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">2 hours ago</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-fixed-dim border border-outline-variant overflow-hidden hover:ring-2 hover:ring-secondary transition-all">
+<img alt="Sarah Chen" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABaG2c8F8-N9x1TroPtGf_dX7Yzrr8ebswE98d9a3G8_CUR6SJdX2CM2Oet_vJyZOLxl6LqZMFs2PaLShKmBQcJUWX39UghZIBQ_AYPf01Hh-p-jVl-y287R45AxUz8-trmslKFoc-107YztNilX9J-aSjausCVLtlbxhydIDSq3CPCn46Mn27iILYiIgNfae-vzYyETuLGOWtKfZ4w1eDGpaHYMGpRfm3_OnP2UqjJ-Hbp55iTjog">
+</div>
+<span class="font-body-md text-body-md text-primary">Sarah Chen</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<div class="file-actions flex items-center justify-end gap-xs text-outline">
+<button class="p-sm hover:text-secondary hover:bg-surface-container rounded-full transition-all" title="Download"><span class="material-symbols-outlined">download</span></button>
+<button class="p-sm hover:text-secondary hover:bg-surface-container rounded-full transition-all" title="More options"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- File 2 -->
+<tr class="file-row hover:bg-secondary/5 transition-all group cursor-pointer">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary text-[28px] group-hover:scale-110 transition-transform">image</span>
+<div>
+<p class="font-title-md text-title-md text-primary">Dashboard Mockups Final.png</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Updated UI screens for executive review</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-xs bg-secondary-fixed text-on-secondary-fixed rounded font-label-md text-label-md uppercase tracking-wider">Image</span>
+</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">8.7 MB</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">Yesterday, 4:15 PM</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-fixed-dim border border-outline-variant overflow-hidden hover:ring-2 hover:ring-secondary transition-all">
+<img alt="Marcus Thorne" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfDW0SdY9_kIGHp8g1CrX5k7vwvX43xMQivLuj_kr0T0QpWKuHiSJFgVIqD0jvdfCE6XVs8AvNVaAWWnBZz41o6Yg7w0PBaZL7KZWxcYKWszdqUZl9_BBaL_aD1KZ4oNPXC8Y74q0SQ8W6mGzSjh7xWEACpgEvOIa1IgbjOXV8pdv9hztKP8Xba2v1bKY6rR2cx3RZPDWMOvvfmk7BbAFr-eOis9LbLQmz5BMOoPyyyPivOCR4nTLM">
+</div>
+<span class="font-body-md text-body-md text-primary">Marcus Thorne</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<div class="file-actions flex items-center justify-end gap-xs text-outline">
+<button class="p-sm hover:text-secondary hover:bg-surface-container rounded-full transition-all" title="Download"><span class="material-symbols-outlined">download</span></button>
+<button class="p-sm hover:text-secondary hover:bg-surface-container rounded-full transition-all" title="More options"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- File 3 -->
+<tr class="file-row hover:bg-secondary/5 transition-all group cursor-pointer">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary text-[28px] group-hover:scale-110 transition-transform">description</span>
+<div>
+<p class="font-title-md text-title-md text-primary">API Documentation.docx</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Detailed endpoint specifications for integration</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-xs bg-tertiary-fixed text-on-tertiary-fixed rounded font-label-md text-label-md uppercase tracking-wider">Doc</span>
+</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">2.1 MB</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">Oct 12, 2023</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-fixed-dim border border-outline-variant overflow-hidden hover:ring-2 hover:ring-secondary transition-all">
+<img alt="David Wilson" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRx5NQE9ORKM9VIh7PaLF5WAZCkTPlf4HzdKHDh2GDccQ0fiRg2vhdEqLDVYpKkRt_TKDzO5qLNuNTW580wgJrw8yoBtpT38PXUSwULIqdfpng9Zngy7J9LoKg00v4b2UJS7n0gxloABMc39WyKG-dtKSCRjz7nfFkP8wJMYzCGcFxOqJkQkmO6__Rc688XEOrTXjZ6OfoSUB-6G2FE0noco4xZaN-L8l4lN1DOvDpv1VhshCaKDgJ">
+</div>
+<span class="font-body-md text-body-md text-primary">David Wilson</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<div class="file-actions flex items-center justify-end gap-xs text-outline">
+<button class="p-sm hover:text-secondary hover:bg-surface-container rounded-full transition-all" title="Download"><span class="material-symbols-outlined">download</span></button>
+<button class="p-sm hover:text-secondary hover:bg-surface-container rounded-full transition-all" title="More options"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- File 4 -->
+<tr class="file-row hover:bg-secondary/5 transition-all group cursor-pointer">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary text-[28px] group-hover:scale-110 transition-transform">table_chart</span>
+<div>
+<p class="font-title-md text-title-md text-primary">Q4 Resource Planning.xlsx</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Budget and headcount allocation for next quarter</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-xs bg-surface-container-high text-on-surface-variant rounded font-label-md text-label-md uppercase tracking-wider">Sheet</span>
+</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">512 KB</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">Oct 10, 2023</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-fixed-dim border border-outline-variant overflow-hidden hover:ring-2 hover:ring-secondary transition-all">
+<img alt="Elena Rodriguez" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcniXIlQKc0Gzsa-Yhd_S7XY1fut_IqJHc_Cckcn45xm9NcgwL9ooebHGk2qaMPwUsYs7jAYyW6jjvvcp2NkEooo73UdLjoQrnGzN4fsg6WmkxnjJMbBk4lx7WEN_AJMkh_pdEP4RYVk6yTXSx0JZwxfv1eRBRSJKtVfh0VXFytz0tmjxg4j35HzyqzKnzvFz6rCUEiRlEqG2SgSa5J-WU-naUrhkngoSSuuwR67hqcuWZJFh91o-7">
+</div>
+<span class="font-body-md text-body-md text-primary">Elena Rodriguez</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<div class="file-actions flex items-center justify-end gap-xs text-outline">
+<button class="p-sm hover:text-secondary hover:bg-surface-container rounded-full transition-all" title="Download"><span class="material-symbols-outlined">download</span></button>
+<button class="p-sm hover:text-secondary hover:bg-surface-container rounded-full transition-all" title="More options"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Empty State / Drag-and-Drop Area -->
+<div class="flex flex-col items-center justify-center py-xl border-2 border-dashed border-outline-variant rounded-xl bg-surface-container-low/50 transition-all duration-300" id="drop-zone">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-outline text-[32px]">upload_file</span>
+</div>
+<p class="font-title-lg text-title-lg text-primary">Need to add more resources?</p>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm text-center mt-xs">Drag and drop files anywhere on this page to quickly upload them to the CRM Modernization project.</p>
+<button class="mt-md text-secondary font-title-md text-title-md hover:underline hover:text-primary transition-colors focus:outline-none" onclick="triggerFileUpload()">Browse local files</button>
+</div>
+</div>
+</main>
+<script>
+        // Drag and Drop Logic
+        const dropZone = document.getElementById('drop-zone');
+        const mainContent = document.getElementById('drop-zone-main');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            mainContent.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            mainContent.addEventListener(eventName, () => {
+                dropZone.classList.add('drag-over');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            mainContent.addEventListener(eventName, () => {
+                dropZone.classList.remove('drag-over');
+            }, false);
+        });
+
+        mainContent.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files);
+        }
+
+        function triggerFileUpload() {
+            document.getElementById('file-upload-input').click();
+        }
+
+        document.getElementById('file-upload-input').addEventListener('change', function(e) {
+            handleFiles(this.files);
+        });
+
+        function handleFiles(files) {
+            if (files.length > 0) {
+                console.log(`Uploading ${files.length} file(s)...`);
+                // Show feedback
+                const originalText = dropZone.querySelector('.text-primary').innerText;
+                dropZone.querySelector('.text-primary').innerText = "Uploading files...";
+                setTimeout(() => {
+                    dropZone.querySelector('.text-primary').innerText = originalText;
+                    alert(`${files.length} file(s) simulated upload successful!`);
+                }, 1500);
+            }
+        }
+
+        // Search highlight logic
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            document.querySelectorAll('.file-row').forEach(row => {
+                const fileName = row.querySelector('p.font-title-md').innerText.toLowerCase();
+                if (fileName.includes(query)) {
+                    row.classList.remove('hidden');
+                } else {
+                    row.classList.add('hidden');
+                }
+            });
+        });
+
+        // Initialize first link as active for visual consistency if needed
+        window.onload = () => {
+            // For Files page, ensures the correct active state visually in sidebar
+            const currentPath = window.location.href;
+            // logic to set active states based on path could be added here
+        };
+    </script>
+
+
+</body></html>

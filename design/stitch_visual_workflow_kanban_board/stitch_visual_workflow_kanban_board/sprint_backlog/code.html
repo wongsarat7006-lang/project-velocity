@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sprint Backlog | Project Velocity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#271902",
+                    "on-secondary-fixed-variant": "#004395",
+                    "on-primary-fixed-variant": "#3c475a",
+                    "tertiary-fixed-dim": "#ddc39d",
+                    "on-tertiary-fixed-variant": "#564427",
+                    "surface-tint": "#545f73",
+                    "primary-fixed": "#d8e3fb",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f3f0f2",
+                    "surface-container-high": "#eae7e9",
+                    "primary-container": "#1e293b",
+                    "surface": "#fbf8fa",
+                    "tertiary-fixed": "#fadfb8",
+                    "surface-variant": "#e4e2e3",
+                    "primary": "#091426",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#dcd9db",
+                    "on-tertiary-container": "#a38c6a",
+                    "secondary-fixed": "#d8e2ff",
+                    "background": "#fbf8fa",
+                    "surface-container-low": "#f5f3f4",
+                    "surface-bright": "#fbf8fa",
+                    "secondary-container": "#2170e4",
+                    "secondary": "#0058be",
+                    "on-primary-container": "#8590a6",
+                    "inverse-primary": "#bcc7de",
+                    "surface-container": "#f0edef",
+                    "outline-variant": "#c5c6cd",
+                    "error-container": "#ffdad6",
+                    "outline": "#75777d",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "on-secondary-container": "#fefcff",
+                    "on-surface": "#1b1b1d",
+                    "inverse-surface": "#303032",
+                    "primary-fixed-dim": "#bcc7de",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#35260c",
+                    "on-secondary-fixed": "#001a42",
+                    "on-primary-fixed": "#111c2d",
+                    "on-surface-variant": "#45474c",
+                    "on-background": "#1b1b1d",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e4e2e3",
+                    "on-error": "#ffffff",
+                    "tertiary": "#1e1200"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xl": "32px",
+                    "unit": "4px",
+                    "margin-page": "24px",
+                    "column-width-max": "350px",
+                    "column-width-min": "280px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "title-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "display-sm": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-sm": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fbf8fa;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e4e2e3;
+            border-radius: 10px;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="text-on-background overflow-hidden h-screen flex">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full py-lg border-r border-outline-variant bg-surface-container-low dark:bg-surface-container-lowest w-64 fixed left-0 top-0 z-40 transition-all">
+<div class="px-md mb-xl flex items-center gap-sm">
+<div class="w-10 h-10 rounded bg-secondary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div>
+<h2 class="font-title-lg text-title-lg font-black text-primary">Engineering Team</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">High Velocity Squad</p>
+</div>
+</div>
+<div class="px-md mb-lg">
+<button class="w-full py-sm bg-secondary text-white rounded-lg font-title-md flex items-center justify-center gap-2 hover:opacity-90 transition-opacity active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                New Board
+            </button>
+</div>
+<nav class="flex-1 px-sm space-y-1 overflow-y-auto custom-scrollbar">
+<a class="flex items-center gap-md px-md py-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                All Boards
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+                Team Calendar
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Project Analytics
+            </a>
+<!-- Active State -->
+<a class="flex items-center gap-md px-md py-sm rounded-lg font-label-md text-label-md bg-secondary-container text-on-secondary-container border-l-4 border-secondary font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">list_alt</span>
+                Sprint Backlog
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">archive</span>
+                Archived
+            </a>
+</nav>
+<div class="mt-auto px-sm border-t border-outline-variant pt-lg">
+<a class="flex items-center gap-md px-md py-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+                Help Center
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined text-error">logout</span>
+                Log Out
+            </a>
+</div>
+</aside>
+<div class="flex-1 flex flex-col md:ml-64 relative overflow-hidden h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center px-lg py-sm w-full z-50 bg-surface dark:bg-surface-dim shadow-sm docked full-width top-0">
+<div class="flex items-center gap-xl">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Project Velocity</span>
+<nav class="hidden lg:flex items-center gap-lg">
+<a class="font-title-md text-title-md text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors px-2 py-1 rounded" href="#">Board</a>
+<a class="font-title-md text-title-md text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors px-2 py-1 rounded" href="#">Timeline</a>
+<a class="font-title-md text-title-md text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors px-2 py-1 rounded" href="#">Reports</a>
+<a class="font-title-md text-title-md text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors px-2 py-1 rounded" href="#">Files</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden sm:flex items-center bg-surface-container px-sm py-1.5 rounded-full border border-outline-variant focus-within:border-secondary transition-all">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-32 lg:w-48" placeholder="Search tasks..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant cursor-pointer active:opacity-80">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a professional woman with glasses and a friendly smile, neutral office background, soft studio lighting, modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4Gf33nGFKTZd3eUL79AptfvSgfIiSX-oCjqRS-sM5aO2DMRoo2r9xh0MSfyP6ueW4un5Xd-ly9uxQ6yfTDdi6PuBzusoHZ9WYDFFyzRuLN10cR5dVTzYzKsUiuTuDUvSXv8m6ba1oCJQpRDqRVKWR7AaUHWP6pgT6Ak2DTlL7YVjtll98sQHGIFyY2y9Oj6O9mgZ1qjukNhhmlKNXRDqdosM1gMkDc4tHgg-yj3WbkICvPbp22Yp3"/>
+</div>
+<button class="bg-primary text-white px-md py-1.5 rounded-lg font-title-md hover:bg-primary-container transition-colors active:opacity-80">Add Task</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-hidden flex flex-col p-lg md:p-xl space-y-md">
+<!-- Backlog Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+<div>
+<nav class="flex items-center text-label-sm text-on-surface-variant mb-xs">
+<span>Projects</span>
+<span class="material-symbols-outlined text-[14px] mx-1">chevron_right</span>
+<span>Velocity Alpha</span>
+<span class="material-symbols-outlined text-[14px] mx-1">chevron_right</span>
+<span class="text-primary font-bold">Sprint 42 Backlog</span>
+</nav>
+<h1 class="font-display-sm text-display-sm text-on-background tracking-tight">Active Sprint Backlog</h1>
+</div>
+<div class="flex items-center gap-sm">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface overflow-hidden"><img class="w-full h-full object-cover" data-alt="Portrait of a male developer with short dark hair, wearing a casual gray sweater, focused expression, cinematic workspace background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATMaLEQXsBmhoCanm16fygjbdrInxyJbLu-Ay1BPYliZuEXmAHbF9yb__sJTmrCMfzCKrfbP063EW6E28MJp5kka1fjA0iaxbbv3NaJSz7_X6666-dkiQ2D45oAb_IHkGkyUYUBa4WY5xKi3TNLcdEPP3bW5VCT2crNKU1hk7kHNzXhkAW-86ZLfYax_FeSWnLNGMgJLc9vkOFMCmvyZe44OaIc1NKpoBSjIXsrwSiuCkKLoHjQau-"/></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface overflow-hidden"><img class="w-full h-full object-cover" data-alt="Professional woman with curly blonde hair, wearing professional attire, bright airy office background, corporate photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvqLIOqe3oCi99Ib6JLtkC3LCSfjquVlTq0N_bJwZ732dafCfvEQ7MyLbHU0sDJAb9Q2oAnwBKXXgBOED9XqwtNwkxETIX4EjaarNDG0a0XGE8Yen5lUOSpVDYR1zzjRe1DkXbOWgecAV_CuxjoAg1QA-6s6E8bttxWUlpkpwFrhM9WirUcrMB1jaefCeahqQQFoQ8ebuf5zOUKJ42ATg-luORCqXyUeuSI6nN3RCQFReczfRYU5oY"/></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface overflow-hidden"><img class="w-full h-full object-cover" data-alt="Young man with a beard and glasses, looking thoughtful, creative studio background with warm lighting, high-end photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsLpzKbzHf7HHtIG1wWK_9hIqHciNAhlqTxQXrIkR7SwYh95NTwV_IgticrLpUNFJFuJOJUDk4ruQjwxWGzLKVZq1DCxdOJ0GqS7uiJN3DETz_pPLHUbSkQ6lrT31GoTGpeoilkYz6-_1cKmQFBI0R_exHVX8j_jctUpH1q6zG8R8ff2_fiDTT2m_s4SR-d0CVc7FpsnlQ48-ly-b6-qx8dS-Aa-Wfjc2NK9zglarSor1kKDr6FNcq"/></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-container-highest flex items-center justify-center text-label-sm text-on-surface">+12</div>
+</div>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<button class="flex items-center gap-1.5 px-md py-1.5 rounded-lg border border-outline-variant text-on-surface font-title-md hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filter
+                    </button>
+<button class="flex items-center gap-1.5 px-md py-1.5 rounded-lg border border-outline-variant text-on-surface font-title-md hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+                        Priority
+                    </button>
+</div>
+</div>
+<!-- Bento-style Backlog List -->
+<div class="flex-1 overflow-y-auto custom-scrollbar pr-2 space-y-lg pb-10">
+<!-- Priority: Critical Block -->
+<section>
+<div class="flex items-center justify-between mb-sm group">
+<div class="flex items-center gap-2">
+<span class="w-2 h-6 bg-error rounded-full"></span>
+<h3 class="font-headline-md text-headline-md text-primary">Critical Priority</h3>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm uppercase tracking-wider">3 Issues</span>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity">more_horiz</span>
+</div>
+<div class="grid grid-cols-1 gap-gutter">
+<!-- Critical Card 1 -->
+<div class="glass-panel p-md rounded-xl shadow-sm hover:shadow-md transition-all group flex items-start gap-md border-l-4 border-error">
+<div class="pt-1 flex flex-col items-center gap-1 min-w-[24px]">
+<span class="material-symbols-outlined text-outline cursor-grab active:cursor-grabbing">drag_indicator</span>
+<div class="w-6 h-6 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center font-label-sm text-label-sm">8</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">VEL-104</span>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-error font-bold">BLOCKER</span>
+</div>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-1 group-hover:text-secondary transition-colors">Fix memory leak in data ingestion pipeline for Alpha stream</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1 mb-md">Root cause identified in Buffer allocation. Needs immediate patch before v2.4 release.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm">
+<span class="material-symbols-outlined text-[16px]">forum</span>
+                                            12
+                                        </div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm">
+<span class="material-symbols-outlined text-[16px]">attachment</span>
+                                            3
+                                        </div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Extreme close up of a focused woman with intense gaze, artistic dark lighting, high-contrast, professional tech environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBp1845FrhH2N6mfqDDupXFHBDGSuCzPTP_98wbive06lEpJNDrKskXjBVRNK-tnyW7UHE1UkEj3uNENmkO3F7N_BI-FYNH96IdTvGU9wqYMag1T95gERnpC6DRnviY26Bj46TriTh2jqTvB4CBdH3HqWgZXJ9sXQ3jFG11in8X6Db6hp3oIguFPTX0TyAXq355lAhu-7FNnSN1I9_Oktc0cUOA8ldROadzXEPUpdQBCFam5gVdJoj"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Alex Rivera</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Critical Card 2 -->
+<div class="glass-panel p-md rounded-xl shadow-sm hover:shadow-md transition-all group flex items-start gap-md border-l-4 border-error">
+<div class="pt-1 flex flex-col items-center gap-1 min-w-[24px]">
+<span class="material-symbols-outlined text-outline cursor-grab active:cursor-grabbing">drag_indicator</span>
+<div class="w-6 h-6 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center font-label-sm text-label-sm">13</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">VEL-112</span>
+<span class="font-label-sm text-label-sm text-error font-bold">HIGH</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-1 group-hover:text-secondary transition-colors">API Gateway authentication failing on regional edge nodes</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1 mb-md">Users in APAC and EMEA regions unable to authenticate via OAuth2.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm">
+<span class="material-symbols-outlined text-[16px]">forum</span>
+                                            4
+                                        </div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Portrait of a young tech professional with short hair, wearing a denim shirt, smiling warmly, bright sunlit creative office background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGqZn8V4ROWzaFQb0PPCO80Y0TQ5dmzp8O4JDkzTUOVbI6i1rjJ-t4s-SVdrfCLNYlTGjOYbKdBkxuzA0shrPZBNCMnAbXJINasV-RTiw7pnRBr9Hk2l68lvHHAGtBazS9c7qjMsikiaiiYKwExHhAhKtuwsD_w3UT7Plff9iBNt2pOYyAgukyGKBnIW_jHiywFVXfj0KByN6On0Eo4gY_1HXce3_iDV2Fbu99HmEhL-1lUCyLF7Se"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Jordan Smith</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Priority: High/Active Sprint Block -->
+<section>
+<div class="flex items-center justify-between mb-sm group">
+<div class="flex items-center gap-2">
+<span class="w-2 h-6 bg-secondary rounded-full"></span>
+<h3 class="font-headline-md text-headline-md text-primary">In-Progress Sprint Stories</h3>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase tracking-wider">8 Issues</span>
+</div>
+<div class="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="text-label-sm text-on-surface-variant">Capacity: 24/32 pts</span>
+<span class="material-symbols-outlined text-outline cursor-pointer">more_horiz</span>
+</div>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-gutter">
+<!-- Story Card -->
+<div class="bg-white p-md rounded-xl shadow-sm hover:shadow-lg transition-all group border border-outline-variant/30 flex flex-col h-full">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">VEL-89</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-secondary/10 text-secondary font-label-sm text-label-sm">Medium</span>
+<div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center font-label-sm text-label-sm">5</div>
+</div>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-2 group-hover:text-secondary transition-colors">Implement Real-time Dashboard Updates using WebSockets</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md flex-1">Ensure dashboard widgets reflect data changes without page refresh. Implement Socket.io fallback.</p>
+<div class="pt-3 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Portrait of a person with short hair and a thoughtful expression, colorful graffiti wall background, modern urban tech style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9bO25XCjhqrrL0XHf0VPcRUniS5yIE1F7L_jCIlN5MEkp76MqCzDRLPclfXr9EtP9AXVUF10_xVhkGlLiHK3FJqz4eLWIzl7v2zAqy4KdTGjTa0V5If5hy2jJ4DrU22yY0-OGGAldhC1fhhlCxfZyfUdAds8mM2-Q58pQv2UfX1c3NHzDcNqEo8WJIFlUXb6YWxYsGik4Uuy4ChkRdVEW8XYdp5SYD9MLSlij2-MZQWnRTc5IfQIP"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface leading-tight">Sarah Chen</span>
+<span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-tight">Lead Developer</span>
+</div>
+</div>
+<div class="flex gap-1">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-[10px] font-bold text-on-surface-variant">FRONTEND</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-[10px] font-bold text-on-surface-variant">WEBSOCKET</span>
+</div>
+</div>
+</div>
+<!-- Story Card 2 -->
+<div class="bg-white p-md rounded-xl shadow-sm hover:shadow-lg transition-all group border border-outline-variant/30 flex flex-col h-full">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">VEL-92</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-secondary/10 text-secondary font-label-sm text-label-sm">High</span>
+<div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center font-label-sm text-label-sm">8</div>
+</div>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-2 group-hover:text-secondary transition-colors">New User Onboarding Flow: Dark Mode Preferences</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md flex-1">Allow users to select system-sync, dark, or light mode during the first-run experience.</p>
+<div class="pt-3 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Portrait of a cheerful male designer with headphones around his neck, bright modern office studio background, clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRuGpqDZNxRj0d_3ALJOuP0gE5xVOvzCemg3sfPhyTCXi5BFFDl2umsWulfWXN8mBkAGp-Pw1PBD9rSuKk0AOPUrup-OfR-CDtEXJ_wipDMCyzZ0L6uPcT_RIMvNtL6aFxHYpKaBUz0nIcqH0LNsqap7bRx3X3XcPwrSgrT4sik9Y02y0HY_akaI_xEiiuJ5C-oMMqPvbAm4nBCgs5JT4IZvllmd1CnaUyZb55HJgsokkoPTvjgetk"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface leading-tight">Mike Ross</span>
+<span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-tight">Product Designer</span>
+</div>
+</div>
+<div class="flex gap-1">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-[10px] font-bold text-on-surface-variant">UX/UI</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-[10px] font-bold text-on-surface-variant">DESIGN</span>
+</div>
+</div>
+</div>
+<!-- Story Card 3 (Dense style) -->
+<div class="bg-white p-md rounded-xl shadow-sm hover:shadow-lg transition-all group border border-outline-variant/30 flex items-center gap-md col-span-1 xl:col-span-2">
+<div class="flex flex-col items-center gap-1 min-w-[32px]">
+<span class="material-symbols-outlined text-outline">check_circle</span>
+<div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center font-label-sm text-label-sm">3</div>
+</div>
+<div class="flex-1">
+<h4 class="font-title-md text-title-md text-on-surface group-hover:text-secondary transition-colors line-clamp-1">Optimize SQL queries for activity logs component</h4>
+<div class="flex items-center gap-4 mt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">VEL-105</span>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">link</span>
+<span class="font-label-sm text-label-sm">Related: VEL-44</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Close-up of a software architect with a salt-and-pepper beard, wearing a black turtleneck, professional grey backdrop, cinematic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOKTi2Mhn3RoSOFUUxnYyQvYRyfBV523GPINqEMTB-Bap16gg628__9znJXDj7wmHfksInDViN964X52quMcKkthlS8XZA1BDEFDe8BIDfK4dvvb_fLp8vPfljIlIESX8Xth7RZ7N3JF2VQuvksCpPcmutIreQo7eGh_CvWoiMjxKE4oNDk1ddo4VujEnz_lm78MJe00uRr5LGz44CK9_jbyMJftZTfAnOEH_Um3pizKlErKs9DM90"/>
+</div>
+<button class="p-2 rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Future Sprint Block -->
+<section class="opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all">
+<div class="flex items-center justify-between mb-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-6 bg-outline rounded-full"></span>
+<h3 class="font-headline-md text-headline-md text-on-surface-variant">Next Sprint (Sprint 43)</h3>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Estimated: 12 pts</span>
+</div>
+<button class="text-secondary font-label-md text-label-md flex items-center gap-1">
+                            Plan Sprint <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-xl flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-outline-variant text-[48px] mb-2">auto_awesome</span>
+<p class="font-title-md text-title-md text-on-surface-variant">No tasks moved to Sprint 43 yet.</p>
+<p class="font-body-md text-body-md text-outline mb-lg">Drag items here or click "Add Task" to start planning.</p>
+<button class="bg-surface text-secondary border border-secondary px-lg py-1.5 rounded-lg font-title-md hover:bg-secondary-container/10 transition-colors">Start Sprint Refinement</button>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Floating Action Button - Suppressed for Backlog view as per mandate except specific alignment -->
+<!-- However, mandate says only render if purpose aligns perfectly. Here, adding a task is core. -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-secondary text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 md:hidden">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</button>
+<!-- Interactive micro-interactions script -->
+<script>
+        document.querySelectorAll('.glass-panel, .bg-white.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Search bar micro-interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('w-64');
+            searchInput.parentElement.classList.remove('w-32', 'lg:w-48');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('w-64');
+            searchInput.parentElement.classList.add('w-32', 'lg:w-48');
+        });
+    </script>
+</body></html>
