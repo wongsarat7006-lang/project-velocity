@@ -137,7 +137,33 @@ const DEFAULT_TASKS = [
 const COLUMNS = ["Backlog", "To Do", "In Progress", "In Review", "Done"];
 
 // Initialize State
-let tasks = JSON.parse(localStorage.getItem("pv_tasks")) || DEFAULT_TASKS;
+let tasks = loadTasksFromStorage();
+
+function loadTasksFromStorage() {
+  const raw = localStorage.getItem("pv_tasks");
+  if (!raw) return DEFAULT_TASKS;
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : DEFAULT_TASKS;
+  } catch (err) {
+    // Corrupted/invalid JSON in storage used to throw here and crash the
+    // whole script before any listeners were attached, leaving a blank page.
+    console.warn("Could not parse saved tasks, falling back to defaults.", err);
+    return DEFAULT_TASKS;
+  }
+}
+
+// Escape user-supplied text before it is inserted via innerHTML, since task
+// title/description are free-text fields rendered straight into the DOM.
+function escapeHTML(str) {
+  if (str == null) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 let activeView = "board";
 let currentYear = 2026;
 let currentMonth = 6; // July (0-indexed represents Jan=0, July=6)
@@ -416,8 +442,8 @@ function renderBoard() {
           <span class="px-2 py-0.5 text-[9px] font-bold rounded uppercase ${tagClass}">${task.category}</span>
           <span class="px-2 py-0.5 text-[9px] font-bold rounded uppercase ${priorityClass}">${task.priority} Priority</span>
         </div>
-        <h4 class="font-bold text-sm text-on-surface dark:text-zinc-200 mb-1 group-hover:text-secondary dark:group-hover:text-[#adc6ff] transition-colors leading-tight">${task.title}</h4>
-        <p class="text-xs text-on-surface-variant dark:text-zinc-400 line-clamp-2 leading-relaxed mb-3">${task.desc || "No description provided."}</p>
+        <h4 class="font-bold text-sm text-on-surface dark:text-zinc-200 mb-1 group-hover:text-secondary dark:group-hover:text-[#adc6ff] transition-colors leading-tight">${escapeHTML(task.title)}</h4>
+        <p class="text-xs text-on-surface-variant dark:text-zinc-400 line-clamp-2 leading-relaxed mb-3">${task.desc ? escapeHTML(task.desc) : "No description provided."}</p>
         ${progressHTML}
         <div class="flex items-center justify-between mt-2 pt-2 border-t border-outline-variant/10 dark:border-zinc-800 text-[11px] text-on-surface-variant dark:text-zinc-500">
           <div class="flex items-center gap-1 font-medium">
@@ -559,9 +585,9 @@ function renderBacklog() {
     const tagClass = `tag-${task.category.toLowerCase().replace(" ", "")}`;
 
     tr.innerHTML = `
-      <td class="p-4 font-semibold text-on-surface dark:text-zinc-100 max-w-[200px] truncate" title="${task.title}">
-        ${task.title}
-        <div class="text-xs font-normal text-on-surface-variant dark:text-zinc-400 mt-1 max-w-[300px] truncate">${task.desc || ""}</div>
+      <td class="p-4 font-semibold text-on-surface dark:text-zinc-100 max-w-[200px] truncate" title="${escapeHTML(task.title)}">
+        ${escapeHTML(task.title)}
+        <div class="text-xs font-normal text-on-surface-variant dark:text-zinc-400 mt-1 max-w-[300px] truncate">${escapeHTML(task.desc || "")}</div>
       </td>
       <td class="p-4">
         <span class="px-2 py-1 bg-surface-container dark:bg-zinc-800 rounded font-semibold text-xs">${task.status}</span>
@@ -826,9 +852,9 @@ function renderArchive() {
     const tagClass = `tag-${task.category.toLowerCase().replace(" ", "")}`;
 
     tr.innerHTML = `
-      <td class="p-4 font-semibold text-on-surface dark:text-zinc-100 max-w-[200px] truncate" title="${task.title}">
-        ${task.title}
-        <div class="text-xs font-normal text-on-surface-variant dark:text-zinc-400 mt-1 max-w-[300px] truncate">${task.desc || ""}</div>
+      <td class="p-4 font-semibold text-on-surface dark:text-zinc-100 max-w-[200px] truncate" title="${escapeHTML(task.title)}">
+        ${escapeHTML(task.title)}
+        <div class="text-xs font-normal text-on-surface-variant dark:text-zinc-400 mt-1 max-w-[300px] truncate">${escapeHTML(task.desc || "")}</div>
       </td>
       <td class="p-4">
         <span class="px-2.5 py-0.5 rounded text-[11px] font-bold ${tagClass}">${task.category}</span>
